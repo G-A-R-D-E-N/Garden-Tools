@@ -21,19 +21,25 @@ jobs:
       CCACHE_DIR: C:\ccache
       CCACHE_MAXSIZE: 2G
       CCACHE_NOHASHDIR: "1"
+      # Requires the same sloppiness as native-ci.yml, or ccache cannot use the precompiled-header objects it seeds.
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
     steps:
       - name: Checkout the integration branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: G-A-R-D-E-N/GardenTools
-          ref: nomad/dev
+          ref: main
           token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
           persist-credentials: false
 
       - name: Install ccache
-        continue-on-error: true
         shell: powershell
-        run: choco install ccache -y
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'ccache.zip'
+          Invoke-WebRequest 'https://github.com/ccache/ccache/releases/download/v4.14.2/ccache-4.14.2-windows-x86_64.zip' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '6993ce645e53192cec592ee23186200b574ac4c59097ecde8d9cfd681b47ae84') { throw 'ccache checksum mismatch' }
+          Expand-Archive $archive -DestinationPath $env:RUNNER_TEMP
+          [IO.File]::AppendAllText($env:GITHUB_PATH, (Join-Path $env:RUNNER_TEMP 'ccache-4.14.2-windows-x86_64') + "`n")
 
       - name: Restore the compiler cache
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -57,7 +63,7 @@ jobs:
           $launcher = @()
           if ($env:CCACHE) { $launcher = @("-DCMAKE_C_COMPILER_LAUNCHER=$env:CCACHE", "-DCMAKE_CXX_COMPILER_LAUNCHER=$env:CCACHE") }
           for ($attempt = 1; $attempt -le 3; $attempt++) {
-            cmake -S PluginEditTool\native -B build\native -G Ninja -DCMAKE_BUILD_TYPE=Release -DFO4IDE_BUILD_TESTS=ON -DFO4IDE_BUILD_HTTP=ON -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON "-DFETCHCONTENT_SOURCE_DIR_FO4IDE_ZLIB=$env:ZLIB_SRC" -DRADICLE_BUILD_TESTS=ON -DRADICLE_BUILD_TOOLS=ON -DRADICLE_CSHARP_TESTS=ON -DRADICLE_WARNINGS_AS_ERRORS=ON @launcher
+            cmake -S PluginEditTool\native -B build\native -G Ninja -DCMAKE_BUILD_TYPE=Release -DFO4IDE_BUILD_TESTS=ON -DFO4IDE_BUILD_HTTP=ON -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON "-DFETCHCONTENT_SOURCE_DIR_FO4IDE_ZLIB=$env:ZLIB_SRC" -DRADICLE_BUILD_TESTS=ON -DRADICLE_TEST_HOOKS=ON -DRADICLE_BUILD_TOOLS=ON -DRADICLE_CSHARP_TESTS=ON -DRADICLE_WARNINGS_AS_ERRORS=ON -DRADICLE_PRECOMPILE_HEADERS=ON @launcher
             if ($LASTEXITCODE -eq 0) { break }
             if ($attempt -eq 3) {
               Write-Output "::error::configure failed after 3 attempts"
@@ -78,3 +84,91 @@ jobs:
         with:
           path: C:\ccache
           key: ccache-windows-msvc-native-windows-tests-${{ github.run_id }}-${{ github.run_attempt }}
+
+  native-linux:
+    name: Warm the Linux Debug compiler cache
+    runs-on: ubuntu-24.04
+    environment: garden-tools-ci
+    timeout-minutes: 90
+    env:
+      CC: gcc-14
+      CXX: g++-14
+      CCACHE_MAXSIZE: 2.5G
+      CCACHE_NOHASHDIR: "1"
+      CMAKE_BUILD_PARALLEL_LEVEL: "4"
+    steps:
+      - name: Checkout the integration branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: G-A-R-D-E-N/GardenTools
+          ref: main
+          token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          persist-credentials: false
+
+      # Ninja 1.13.2 is already on the ubuntu-24.04 image; only ccache needs apt.
+      - name: Install build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ccache
+
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-native-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-native-linux-
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: Radicle/bindings/csharp/global.json
+
+      - name: Find ccache
+        run: |
+          for c in "$(command -v ccache || true)" "$HOME/.local/bin/ccache"; do
+            if [ -n "$c" ] && [ -x "$c" ]; then
+              echo "CCACHE=$c" >> "$GITHUB_ENV"
+              echo "CCACHE_BASEDIR=$PWD" >> "$GITHUB_ENV"
+              "$c" --zero-stats > /dev/null
+              echo "Using $c"
+              exit 0
+            fi
+          done
+          echo "ccache not found; building without a compiler cache"
+
+      - name: Configure
+        timeout-minutes: 15
+        run: |
+          for attempt in 1 2 3; do
+            if cmake -S PluginEditTool/native -B build/native -G Ninja \
+              -DCMAKE_BUILD_TYPE=Debug \
+              "-DCMAKE_CXX_FLAGS=-Wno-error=missing-field-initializers -Wno-error=maybe-uninitialized" \
+              -DFO4IDE_BUILD_TESTS=ON \
+              -DRADICLE_BUILD_TESTS=ON \
+              -DRADICLE_TEST_HOOKS=ON \
+              -DRADICLE_BUILD_TOOLS=ON \
+              -DRADICLE_CSHARP_TESTS=ON \
+              -DRADICLE_WARNINGS_AS_ERRORS=ON \
+              ${CCACHE:+-DCMAKE_C_COMPILER_LAUNCHER=$CCACHE -DCMAKE_CXX_COMPILER_LAUNCHER=$CCACHE}; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::configure failed after 3 attempts"
+              exit 1
+            fi
+            echo "::warning::configure attempt $attempt failed, retrying"
+            sleep $((attempt * 30))
+          done
+
+      - name: Build
+        run: cmake --build build/native -- -k 0
+
+      - name: ccache statistics
+        if: always()
+        run: if [ -n "$CCACHE" ]; then "$CCACHE" --show-stats; fi
+
+      # Ordering: save runs even when the build fails, because ccache stores each object as it finishes.
+      - name: Save the compiler cache
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-native-linux-${{ github.run_id }}-${{ github.run_attempt }}
