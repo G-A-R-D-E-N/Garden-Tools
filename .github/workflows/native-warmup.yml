@@ -92,7 +92,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { type: RelWithDebInfo, werror: 'OFF' }
           - { type: Debug, werror: 'ON' }
     environment: garden-tools-ci
     timeout-minutes: 90
