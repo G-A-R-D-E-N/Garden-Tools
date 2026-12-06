@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+# A static Radicle exports fo4 as an INTERFACE target that links ZLIB::ZLIB.
+find_dependency(ZLIB)
+# Installed public headers include nlohmann/json headers.
+find_dependency(nlohmann_json)
+
+include("${CMAKE_CURRENT_LIST_DIR}/radicle-targets.cmake")
+target_link_libraries(radicle::fo4 INTERFACE nlohmann_json::nlohmann_json)
+
+check_required_components(radicle)
