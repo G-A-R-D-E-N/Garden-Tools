@@ -1,0 +1,195 @@
+name: Release Packages (On-Demand)
+
+# Lives on the public mirror's default branch (G-A-R-D-E-N/Garden-Tools main) so
+# Windows and/or Linux release packages can be built on demand on free public runners
+# without re-running the entire native-ci matrix.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version label (e.g. 0.1.0-alpha.7)"
+        required: true
+        type: string
+      ref:
+        description: "Git ref on G-A-R-D-E-N/GardenTools to build"
+        required: false
+        default: "main"
+        type: string
+      build_windows:
+        description: "Build Windows x64 zip (FO4RecordEditor.exe + radicle.dll)"
+        required: false
+        default: true
+        type: boolean
+      build_linux:
+        description: "Build Linux x64 packages (.deb + .tar.gz)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  fo4ide-package-windows:
+    name: FO4IDE Release Package (Windows x64)
+    if: ${{ inputs.build_windows }}
+    runs-on: windows-2022
+    environment: garden-tools-ci
+    timeout-minutes: 90
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_REF: ${{ inputs.ref }}
+      CCACHE_DIR: C:\ccache
+      CCACHE_MAXSIZE: 2G
+      CCACHE_NOHASHDIR: "1"
+    steps:
+      - name: Validate release inputs
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]; then
+            echo "::error::Invalid version: $RELEASE_VERSION"
+            exit 1
+          fi
+          if [[ ! "$RELEASE_REF" =~ ^[0-9A-Za-z][0-9A-Za-z._/-]*$ || "$RELEASE_REF" == *..* ]]; then
+            echo "::error::Invalid ref: $RELEASE_REF"
+            exit 1
+          fi
+
+      - name: Checkout G-A-R-D-E-N/GardenTools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: G-A-R-D-E-N/GardenTools
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: PluginEditTool/web/package-lock.json
+
+      - name: Install ccache
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/install-ccache-windows.ps1
+
+      - name: Restore ccache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: C:\ccache
+          key: ccache-windows-msvc-fo4ide-package-${{ github.sha }}
+          restore-keys: ccache-windows-msvc-fo4ide-package-
+
+      - name: Set up MSVC, Ninja and ccache
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup-msvc-ccache.ps1
+
+      - name: Pinned zlib source (cached)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/pinned-zlib-windows.ps1
+
+      - name: Configure and build (shared Radicle)
+        shell: powershell
+        run: |
+          $launcher = @()
+          if ($env:CCACHE) { $launcher = @("-DCMAKE_C_COMPILER_LAUNCHER=$env:CCACHE", "-DCMAKE_CXX_COMPILER_LAUNCHER=$env:CCACHE") }
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            cmake -S PluginEditTool\native -B build\fo4ide-package -G Ninja -DCMAKE_BUILD_TYPE=Release -DFO4IDE_BUILD_TESTS=OFF -DFO4IDE_BUILD_HTTP=ON -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON "-DFETCHCONTENT_SOURCE_DIR_FO4IDE_ZLIB=$env:ZLIB_SRC" -DRADICLE_SHARED=ON @launcher
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 3) { exit 1 }
+            Start-Sleep -Seconds (30 * $attempt)
+          }
+          cmake --build build\fo4ide-package --target fo4ide
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package Windows release zip
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File PluginEditTool\package.ps1 -Version $env:RELEASE_VERSION -BuildDir build\fo4ide-package -SkipCkWiki
+
+      - name: Upload Windows release zip
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: FO4RecordEditor-${{ inputs.version }}-windows-x64
+          path: PluginEditTool/dist/FO4RecordEditor-${{ inputs.version }}.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  fo4ide-package-linux:
+    name: FO4IDE Release Package (Linux x64 .deb + .tar.gz)
+    if: ${{ inputs.build_linux }}
+    runs-on: ubuntu-24.04
+    environment: garden-tools-ci
+    timeout-minutes: 60
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_REF: ${{ inputs.ref }}
+      CCACHE_DIR: /tmp/fo4ide-ccache-linux
+      CCACHE_MAXSIZE: 2G
+      CCACHE_NOHASHDIR: "1"
+    steps:
+      - name: Validate release inputs
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]; then
+            echo "::error::Invalid version: $RELEASE_VERSION"
+            exit 1
+          fi
+          if [[ ! "$RELEASE_REF" =~ ^[0-9A-Za-z][0-9A-Za-z._/-]*$ || "$RELEASE_REF" == *..* ]]; then
+            echo "::error::Invalid ref: $RELEASE_REF"
+            exit 1
+          fi
+
+      - name: Checkout G-A-R-D-E-N/GardenTools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: G-A-R-D-E-N/GardenTools
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          persist-credentials: false
+
+      - name: Install Linux build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake ninja-build ccache dpkg
+
+      - name: Restore and save ccache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: /tmp/fo4ide-ccache-linux
+          key: ccache-linux-package-${{ github.sha }}
+          restore-keys: ccache-linux-package-
+
+      - name: Pinned zlib source (cached)
+        run: bash .github/scripts/pinned-zlib.sh
+
+      - name: Set up Node 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: PluginEditTool/web/package-lock.json
+
+      - name: Build web UI
+        working-directory: PluginEditTool/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build and package FO4RecordEditor (Linux x64)
+        run: bash PluginEditTool/package-linux.sh --version "$RELEASE_VERSION" --skip-web
+
+      - name: Upload Linux tarball
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: FO4RecordEditor-${{ inputs.version }}-linux-x64-tar
+          path: PluginEditTool/dist/FO4RecordEditor-${{ inputs.version }}-linux-x64.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Linux deb package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: FO4RecordEditor-${{ inputs.version }}-linux-x64-deb
+          path: PluginEditTool/dist/FO4RecordEditor-${{ inputs.version }}-linux-x64.deb
+          if-no-files-found: error
+          retention-days: 30
