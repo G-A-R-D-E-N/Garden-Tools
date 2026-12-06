@@ -1,0 +1,15 @@
+set(FO4_SOURCES_F4SE
+  src/f4se/binding_json.cpp
+  src/f4se/binding_validator.cpp
+  src/f4se/cpp_emitter.cpp
+  src/f4se/cpp_scanner.cpp
+  src/f4se/cross_check.cpp
+  src/f4se/emitter.cpp
+  src/f4se/native_oracle.cpp
+  src/f4se/papyrus_header_emitter.cpp
+  src/f4se/plugin_emitter.cpp
+  src/f4se/region_merge.cpp
+  src/f4se/registration_extractor.cpp
+  src/f4se/type_map.cpp
+  src/f4se/version_diff.cpp
+)

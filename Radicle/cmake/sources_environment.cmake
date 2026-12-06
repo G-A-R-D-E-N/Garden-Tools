@@ -1,0 +1,12 @@
+set(FO4_SOURCES_ENVIRONMENT
+  src/environment/base_records.cpp
+  src/environment/dialogue.cpp
+  src/environment/environment.cpp
+  src/environment/localized_save.cpp
+  src/environment/navmesh.cpp
+  src/environment/package_procedure.cpp
+  src/environment/package_rules.cpp
+  src/environment/placed.cpp
+  src/environment/terrain.cpp
+  src/environment/world.cpp
+)

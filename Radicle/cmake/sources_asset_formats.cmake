@@ -1,0 +1,14 @@
+set(FO4_SOURCES_ASSET_FORMATS
+  src/archive/ba2.cpp
+  src/archive/ba2_texture.cpp
+  src/archive/ba2_reader.cpp
+  src/archive/assets.cpp
+  src/texture/bcn.cpp
+  src/texture/bc3_encode.cpp
+  src/texture/bcn_encode.cpp
+  src/texture/dds.cpp
+  src/texture/dds_codec.cpp
+  src/texture/png_encode.cpp
+  src/land/heightmap.cpp
+  src/land/layers.cpp
+)
