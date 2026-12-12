@@ -1,0 +1,47 @@
+.fragment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-color);
+}
+
+.fragment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fragment-form input,
+.fragment-form select,
+.fragment-form textarea {
+  min-width: 0;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 4px 6px;
+}
+
+.fragment-form textarea {
+  font-family: var(--font-mono);
+}
+
+.fragment-form button {
+  align-self: flex-start;
+}
+
+.fragment-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.fragment-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}

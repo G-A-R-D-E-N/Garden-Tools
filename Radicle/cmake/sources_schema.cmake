@@ -1,0 +1,36 @@
+set(FO4_SOURCES_SCHEMA
+  src/schema/condition_scopes.cpp
+  src/schema/generated/generated_condition_scopes.cpp
+  src/schema/ctda.cpp
+  src/schema/generated/generated_condition_functions.cpp
+  src/schema/form_links.cpp
+  src/schema/generated/form_link_tables.cpp
+  src/schema/form_link_mixed.cpp
+  src/schema/formlink_lists.cpp
+  src/schema/generated/generated_formlink_lists.cpp
+  src/schema/generated/generated_formlink_lists_0.cpp
+  src/schema/generated/generated_formlink_lists_1.cpp
+  src/schema/generated/generated_formlink_lists_2.cpp
+  src/schema/generated/generated_formlink_lists_3.cpp
+  src/schema/generated/generated_formlink_lists_4.cpp
+  src/schema/generated/generated_formlink_lists_5.cpp
+  src/schema/generated/generated_formlink_lists_6.cpp
+  src/schema/generated/generated_formlink_lists_7.cpp
+  src/schema/generated/generated_record_constraints.cpp
+  src/schema/generated/generated_record_constraints_0.cpp
+  src/schema/generated/generated_record_constraints_1.cpp
+  src/schema/generated/generated_record_constraints_2.cpp
+  src/schema/nested_formlink_lists.cpp
+  src/schema/preflight.cpp
+  src/schema/scalar.cpp
+  src/schema/flag_rows.cpp
+  src/schema/generated/generated_scalar_fields.cpp
+  src/schema/generated/generated_scalar_fields_0.cpp
+  src/schema/generated/generated_scalar_fields_1.cpp
+  src/schema/generated/generated_scalar_fields_2.cpp
+  src/schema/generated/generated_scalar_fields_3.cpp
+  src/schema/generated/generated_scalar_fields_4.cpp
+  src/schema/generated/generated_record_flags.cpp
+  src/schema/generated/generated_lstring_fields.cpp
+  src/schema/vmad.cpp
+)

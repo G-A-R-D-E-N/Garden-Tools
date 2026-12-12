@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../site';
+---
+<Base title="Garden" description="FO4IDE is a Fallout 4 plugin editor and Radicle is the C++ library under it. Tools for modders, free and open source.">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Fallout 4 modding tools built on one data library.</h1>
+        <p class="hero__lead">FO4IDE edits plugins, checks and cleans them, and packs archives. Radicle is the C++ library that reads and writes the files.</p>
+        <div class="btn-row">
+          <a class="btn" href="/fo4ide/">See FO4IDE</a>
+          <a class="btn btn--ghost" href="/guides/getting-started/">Read the guides</a>
+        </div>
+        <p class="hero__note">Alpha software for Windows and Linux. Back up your load order before you write to it.</p>
+      </div>
+      <figure class="stack" aria-label="How the projects fit together">
+        <div class="stack__row"><div class="stack__cell"><strong>Your Fallout 4 files</strong><span>Plugins, BA2 archives, meshes, materials, scripts, saves</span></div></div>
+        <div class="stack__join" aria-hidden="true">read and written by</div>
+        <div class="stack__row"><div class="stack__cell stack__cell--core"><strong>Radicle</strong><span>C++ library with a stable C interface and C# bindings</span></div></div>
+        <div class="stack__join" aria-hidden="true">used by</div>
+        <div class="stack__row stack__row--3">
+          <div class="stack__cell"><strong>FO4IDE</strong><span>Editor</span></div>
+          <div class="stack__cell"><strong>MCP server</strong><span>For AI clients</span></div>
+          <div class="stack__cell"><strong>Garden Engine</strong><span>Game runtime</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="fo4ide-title">
+      <div class="section__head">
+        <h2 id="fo4ide-title">FO4IDE: edit plugins without leaving one window</h2>
+        <p>A native C++ editor for <code>.esp</code>, <code>.esm</code> and <code>.esl</code> files. It does not need xEdit or the .NET runtime.</p>
+      </div>
+      <div class="split">
+        <ul class="list">
+          <li>Browse records across your whole load order, diff them and edit them.</li>
+          <li>Scan for conflicts, find identical-to-master records and deleted references.</li>
+          <li>Compile and decompile Papyrus, or edit a script as a node graph.</li>
+          <li>Inspect NIF meshes and view cells in a 3D viewport.</li>
+          <li>List, compare and pack BA2 archives.</li>
+          <li>Run the same checks from a command line in your mod's build script.</li>
+        </ul>
+      </div>
+      <p style="margin-top: var(--s-6)"><a href="/fo4ide/"><strong>Everything FO4IDE does</strong></a></p>
+    </section>
+
+    <section class="section" aria-labelledby="radicle-title">
+      <div class="section__head">
+        <h2 id="radicle-title">Radicle: the library under the tools</h2>
+        <p>Radicle reads and writes Fallout 4 formats and keeps data you did not touch exactly as it was. If you write your own tools, you can use it directly.</p>
+      </div>
+      <div class="split split--3">
+        <div class="block"><h3>Many formats</h3><p>Plugins, BA2, NIF, materials, Havok, Papyrus, Flash menus and saves, in one library.</p></div>
+        <div class="block"><h3>Stable interface</h3><p>A versioned C interface and C# bindings let tools in other languages call it.</p></div>
+        <div class="block"><h3>Lossless writes</h3><p>Records and subrecords Radicle does not understand are kept as they are, not dropped.</p></div>
+      </div>
+      <p style="margin-top: var(--s-6)"><a href="/radicle/"><strong>About Radicle</strong></a></p>
+    </section>
+
+    <section class="section" aria-labelledby="mcp-title">
+      <div class="section__head">
+        <h2 id="mcp-title">Automate with MCP</h2>
+        <p>Start FO4IDE with <code>--mcp</code> and an MCP-capable client can open plugins, inspect records, validate and more. The model and conversation live in your client; FO4IDE provides the tools.</p>
+      </div>
+      <p><a href="/guides/mcp-automation/"><strong>Set up MCP automation</strong></a></p>
+    </section>
+
+    <section class="section" aria-labelledby="engine-title">
+      <div class="section__head">
+        <h2 id="engine-title">Garden Engine</h2>
+        <p>Garden Engine is a separate project: a Godot-based runtime that loads Fallout 4 data from your own install. Radicle is what it reads that data with. It is in development and this site does not cover it yet.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href={links.github}>Garden on GitHub</a>
+        <a class="btn btn--ghost" href={links.tools}>FO4IDE source</a>
+      </div>
+    </section>
+  </div>
+</Base>

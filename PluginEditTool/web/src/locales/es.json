@@ -1,0 +1,104 @@
+{
+  "common": {
+    "close": "Cerrar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Finalizar",
+    "settings": "Configuración",
+    "help": "Ayuda",
+    "language": "Idioma",
+    "useSystemLanguage": "Usar idioma del sistema ({{lang}})",
+    "detectedFromSystem": "Detectado de tu equipo"
+  },
+  "topbar": {
+    "home": "Inicio",
+    "tools": "Herramientas",
+    "searchPlaceholder": "Buscar herramientas, registros, campos o FormIDs…",
+    "openSettings": "Abrir configuración",
+    "openHelp": "Ayuda",
+    "newWindow": "Nueva ventana"
+  },
+  "toolhub": {
+    "kicker": "Estudio de Modding de Fallout 4",
+    "subtitle": "Espacio de trabajo unificado para celdas 3D, mallas, Papyrus, interfaces SWF, archivos y parches de conflictos.",
+    "plugins": "plugins",
+    "records": "registros",
+    "standaloneGameData": "Datos del juego base",
+    "loadGameMods": "Cargar juego / Mods",
+    "browseRecords": "Explorar registros",
+    "guidedTour": "Visita guiada",
+    "allTools": "Todas",
+    "filterToolsPlaceholder": "Filtrar herramientas..."
+  },
+  "loadGame": {
+    "dialogLabel": "Cargar Fallout 4 o Mods",
+    "intro": "Elige dónde están tus plugins de Fallout 4. FO4IDE recuerda tu elección para la próxima vez.",
+    "mo2Heading": "Carpeta de Mod Organizer 2 (MO2)",
+    "mo2Body": "Usa esta opción si usas MO2. Selecciona la carpeta de tu instancia MO2 (la que contiene mods/ y profiles/).",
+    "pickMo2": "Elegir carpeta MO2...",
+    "useDetectedMo2": "Usar MO2 detectado",
+    "vanillaHeading": "Fallout 4 base / Carpeta Data",
+    "vanillaBody": "Usa esta opción para instalación base, Vortex o mods dentro de Fallout 4/Data.",
+    "loadGameData": "Cargar datos del juego",
+    "pickGameData": "Elegir carpeta del juego / Data..."
+  },
+  "settings": {
+    "title": "Configuración",
+    "sectionLanguage": "Idioma",
+    "languageLabel": "Idioma de la interfaz",
+    "languageHint": "Se detecta automáticamente desde tu sistema en el primer inicio. Los cambios se aplican al instante."
+  },
+  "tour": {
+    "ariaLabel": "Visita guiada de FO4IDE",
+    "stepCount": "Paso {{current}} de {{total}}",
+    "closeTooltip": "Cerrar visita guiada",
+    "skipTour": "Omitir visita",
+    "steps": {
+      "welcome-setup": {
+        "title": "Bienvenido a FO4IDE: Configuración inicial",
+        "body": "Empieza cargando tu juego Fallout 4 o tu lista de mods. Haz clic en Cargar juego / Mods para elegir tu carpeta de Mod Organizer 2 o tu carpeta Data.",
+        "tip": "FO4IDE recuerda tu carpeta para la próxima vez.",
+        "action": "Elegir carpeta de juego / mods"
+      },
+      "quick-search": {
+        "title": "Búsqueda rápida (Ctrl + K)",
+        "body": "Busca cualquier elemento desde la barra superior: herramientas, EditorID, FormID o campos.",
+        "tip": "Pulsa Ctrl + K en cualquier momento para ir a la búsqueda."
+      },
+      "tools-tabs": {
+        "title": "Menú de herramientas y pestañas",
+        "body": "Abre cualquier herramienta desde el menú superior o las tarjetas. Cada herramienta se abre en una pestaña conservando tu trabajo."
+      },
+      "records-page": {
+        "title": "Explorador de registros y conflictos",
+        "body": "Explora todos los plugins cargados, inspecciona conflictos, busca enlaces rotos y edita campos en memoria antes de guardar.",
+        "tip": "Puedes cambiar de carpeta MO2 o Data en cualquier momento."
+      },
+      "cell-page": {
+        "title": "Visor de celdas 3D",
+        "body": "Inspecciona celdas interiores y exteriores en 3D, selecciona referencias colocadas y edita espacios del mundo visualmente."
+      },
+      "nif-page": {
+        "title": "NIF 3D, animaciones y mundo",
+        "body": "Revisa geometría, texturas, materiales, UVs y colisiones Havok. Animación HKX, LODGen y Previs están en el menú Herramientas."
+      },
+      "papyrus-page": {
+        "title": "Papyrus, Blueprints y misiones",
+        "body": "Compila o descompila scripts Papyrus, usa Blueprint para nodos visuales y Editores para misiones y diálogos."
+      },
+      "archive-page": {
+        "title": "Archivos, SWF y audio",
+        "body": "Explora y extrae archivos BA2/BSA, edita menús Scaleform SWF y convierte audio FUZ y xWMA."
+      },
+      "save-cleaner-page": {
+        "title": "Limpiador de partidas y diagnóstico",
+        "body": "Abre partidas .fos de Fallout 4 para inspeccionar scripts y limpiar instancias huérfanas con seguridad."
+      },
+      "settings-finish": {
+        "title": "Configuración, actualizaciones y visita",
+        "body": "Configura rutas del juego, asistente IA y actualizaciones en Configuración. Puedes repetir la visita desde Ayuda (?) o Inicio.",
+        "action": "Abrir configuración"
+      }
+    }
+  }
+}

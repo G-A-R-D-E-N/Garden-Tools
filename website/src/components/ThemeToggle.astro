@@ -1,0 +1,12 @@
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch colour theme">
+  <span class="theme-toggle__text" aria-hidden="true">Theme</span>
+</button>
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('garden-theme', next); } catch { /* storage blocked: theme is not persisted */ }
+  });
+</script>

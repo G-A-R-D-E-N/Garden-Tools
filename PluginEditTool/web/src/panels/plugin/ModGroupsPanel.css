@@ -1,0 +1,29 @@
+.modgroups-modal { width: 760px; max-width: 94vw; height: auto; max-height: 88vh; }
+.modgroups-body { padding: 12px 14px; overflow-y: auto; flex: 1; min-height: 0; }
+.modgroups-note { font-size: 12px; color: var(--muted, #8a8f98); margin: 0 0 8px; }
+.modgroups-actions { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.modgroups-group { border: 1px solid var(--border-color, #2b2b2b); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+.modgroups-group.active { border-color: var(--accent-color, #4ec9b0); }
+.modgroups-group-head { display: flex; gap: 10px; align-items: center; }
+.modgroups-group-head label { flex: 1; display: flex; gap: 6px; align-items: center; }
+.modgroups-badge { font-size: 11px; padding: 1px 6px; border-radius: 8px; border: 1px solid var(--border-color, #2b2b2b); }
+.modgroups-badge.ok { color: var(--accent-color, #4ec9b0); }
+.modgroups-items { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; }
+.modgroups-items li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.modgroups-items li.missing { opacity: 0.6; }
+.modgroups-crc { color: var(--muted, #8a8f98); font-family: monospace; }
+.modgroups-message { font-size: 11.5px; margin-top: 4px; color: var(--muted, #8a8f98); }
+.modgroups-message.error, .modgroups-message.warning { color: #d7ba7d; }
+.modgroups-hides { font-size: 12px; margin: 6px 0; }
+.modgroups-text { width: 100%; min-height: 140px; box-sizing: border-box; font-family: monospace; font-size: 12px; background: transparent; color: var(--text-color, #ddd); border: 1px solid var(--border-color, #2b2b2b); border-radius: 4px; padding: 6px; }
+.modgroups-file { cursor: pointer; }
+.patchtools-modal { width: 760px; max-width: 94vw; height: auto; max-height: 88vh; }
+.patchtools-body { padding: 12px 14px; overflow-y: auto; flex: 1; min-height: 0; }
+.patchtools-section { border: 1px solid var(--border-color, #2b2b2b); border-radius: 6px; padding: 10px; margin-bottom: 12px; }
+.patchtools-section h3 { margin: 0 0 6px; font-size: 13px; }
+.patchtools-row { display: flex; gap: 8px; margin: 6px 0; align-items: center; }
+.patchtools-row label { width: 120px; font-size: 12px; }
+.patchtools-input { flex: 1; min-width: 0; padding: 5px 8px; border-radius: 4px; border: 1px solid var(--border-color, #2b2b2b); background: transparent; color: var(--text-color, #ddd); font-size: 12.5px; }
+.patchtools-list { width: 100%; min-height: 100px; box-sizing: border-box; font-family: monospace; font-size: 12px; background: transparent; color: var(--text-color, #ddd); border: 1px solid var(--border-color, #2b2b2b); border-radius: 4px; padding: 6px; }
+.patchtools-result { font-size: 12px; white-space: pre-wrap; margin-top: 6px; }
+.patchtools-result .err { color: #f48771; }

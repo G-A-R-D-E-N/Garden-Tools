@@ -1,0 +1,104 @@
+{
+  "common": {
+    "close": "关闭",
+    "back": "上一步",
+    "next": "下一步",
+    "finish": "完成",
+    "settings": "设置",
+    "help": "帮助",
+    "language": "语言",
+    "useSystemLanguage": "使用系统语言 ({{lang}})",
+    "detectedFromSystem": "已从您的电脑系统自动检测"
+  },
+  "topbar": {
+    "home": "主页",
+    "tools": "工具",
+    "searchPlaceholder": "搜索工具、记录、字段或 FormID…",
+    "openSettings": "打开设置",
+    "openHelp": "帮助",
+    "newWindow": "新窗口"
+  },
+  "toolhub": {
+    "kicker": "辐射 4 Mod 开发工作室",
+    "subtitle": "集 3D 单元、模型网格、Papyrus 脚本、SWF 界面、BA2 归档与冲突修补于一体的工作台。",
+    "plugins": "个插件",
+    "records": "条记录",
+    "standaloneGameData": "独立游戏数据",
+    "loadGameMods": "加载游戏 / Mod",
+    "browseRecords": "浏览记录",
+    "guidedTour": "新手引导",
+    "allTools": "全部工具",
+    "filterToolsPlaceholder": "筛选工具..."
+  },
+  "loadGame": {
+    "dialogLabel": "加载辐射 4 或 Mod",
+    "intro": "选择您的辐射 4 插件位置。FO4IDE 会记住您的选择。",
+    "mo2Heading": "Mod Organizer 2 (MO2) 文件夹",
+    "mo2Body": "如果您使用 MO2，请选择包含 mods/ 和 profiles/ 的 MO2 实例文件夹以加载当前 Mod 列表。",
+    "pickMo2": "选择 MO2 文件夹...",
+    "useDetectedMo2": "使用检测到的 MO2",
+    "vanillaHeading": "原版辐射 4 / Data 文件夹",
+    "vanillaBody": "适用于原版安装、Vortex 或直接放在 Fallout 4/Data 中的 Mod。",
+    "loadGameData": "加载游戏数据",
+    "pickGameData": "选择游戏 / Data 文件夹..."
+  },
+  "settings": {
+    "title": "设置",
+    "sectionLanguage": "语言",
+    "languageLabel": "界面语言",
+    "languageHint": "首次启动时自动从系统语言检测，切换后立即生效。"
+  },
+  "tour": {
+    "ariaLabel": "FO4IDE 引导教程",
+    "stepCount": "第 {{current}} / {{total}} 步",
+    "closeTooltip": "关闭引导",
+    "skipTour": "跳过引导",
+    "steps": {
+      "welcome-setup": {
+        "title": "欢迎使用 FO4IDE：首次设置",
+        "body": "首先加载您的辐射 4 游戏或 Mod 列表。点击“加载游戏 / Mod”即可选择 MO2 文件夹或原版 Data 文件夹。",
+        "tip": "FO4IDE 会记住您的文件夹选择。",
+        "action": "选择游戏 / Mod 文件夹"
+      },
+      "quick-search": {
+        "title": "快速搜索 (Ctrl + K)",
+        "body": "在顶部栏快速搜索工具名、EditorID、FormID 或字段名并直接跳转。",
+        "tip": "随时按 Ctrl + K 即可聚焦搜索栏。"
+      },
+      "tools-tabs": {
+        "title": "工具菜单与标签页",
+        "body": "从顶部工具菜单或下方卡片打开任意工具。每个工具都以标签页打开并保留未保存的修改。"
+      },
+      "records-page": {
+        "title": "记录与冲突浏览器",
+        "body": "浏览所有已加载插件、查看冲突覆盖、扫描损坏引用并在内存中安全编辑字段。",
+        "tip": "您可以随时切换 MO2 或 Data 文件夹。"
+      },
+      "cell-page": {
+        "title": "3D 单元查看器",
+        "body": "在 3D 视图中检查室内外单元、点击已放置物体并直观编辑世界空间。"
+      },
+      "nif-page": {
+        "title": "NIF 3D、动画与世界工具",
+        "body": "检查模型几何、贴图、材质、UV 与 Havok 碰撞。HKX 动画、LODGen 与 Previs 位于工具菜单中。"
+      },
+      "papyrus-page": {
+        "title": "Papyrus、蓝图与任务编辑器",
+        "body": "编译或反编译 Papyrus 脚本，使用蓝图进行可视化节点编程，或在编辑器中制作任务和对话。"
+      },
+      "archive-page": {
+        "title": "归档、SWF 界面与音频",
+        "body": "浏览和提取 BA2/BSA 归档、编辑 Scaleform SWF 界面以及转换 FUZ 和 xWMA 音频。"
+      },
+      "save-cleaner-page": {
+        "title": "存档清理与诊断",
+        "body": "打开辐射 4 .fos 存档以检查脚本实例并安全清理孤立数据。"
+      },
+      "settings-finish": {
+        "title": "设置、更新与重看引导",
+        "body": "在设置中配置游戏路径、AI 助手与更新。需要时可从帮助 (?) 或主页重新打开引导。",
+        "action": "打开设置"
+      }
+    }
+  }
+}

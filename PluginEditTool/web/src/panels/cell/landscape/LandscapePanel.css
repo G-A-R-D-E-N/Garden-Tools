@@ -1,0 +1,13 @@
+.landscape-tools { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.landscape-tools button.active { outline: 1px solid rgba(255, 255, 255, 0.7); }
+.landscape-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0; }
+.landscape-row label { display: inline-flex; align-items: center; gap: 6px; }
+.landscape-slots { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.landscape-slot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.landscape-slot strong { min-width: 7em; }
+.landscape-count { font-variant-numeric: tabular-nums; }
+.landscape-slot.over .landscape-count { color: #ff6b6b; }
+.landscape-slot.full .landscape-count { color: #ffb84d; }
+.landscape-chip { padding: 1px 6px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.25); }
+.landscape-chip.selected { outline: 1px solid rgba(255, 255, 255, 0.8); }
+.landscape-note { opacity: 0.75; font-size: 12px; margin: 4px 0; }
