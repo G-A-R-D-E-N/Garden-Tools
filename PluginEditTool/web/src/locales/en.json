@@ -1,0 +1,143 @@
+{
+  "common": {
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "settings": "Settings",
+    "help": "Help",
+    "language": "Language",
+    "useSystemLanguage": "Use system language ({{lang}})",
+    "detectedFromSystem": "Detected from your computer"
+  },
+  "topbar": {
+    "home": "Home",
+    "tools": "Tools",
+    "searchPlaceholder": "Search tools, records, fields, or FormIDs…",
+    "openSettings": "Open Settings",
+    "openHelp": "Help",
+    "newWindow": "New Window"
+  },
+  "toolhub": {
+    "kicker": "Fallout 4 Modding Studio",
+    "subtitle": "Unified docked workbench for 3D cells, meshes, Papyrus, SWF interfaces, archives, and conflict patching.",
+    "plugins": "plugins",
+    "records": "records",
+    "standaloneGameData": "Standalone Game Data",
+    "loadGameMods": "Load Game / Mods",
+    "browseRecords": "Browse Records",
+    "guidedTour": "Guided Tour",
+    "allTools": "All Tools",
+    "filterToolsPlaceholder": "Filter tools..."
+  },
+  "loadGame": {
+    "dialogLabel": "Load Fallout 4 or Mods",
+    "intro": "Pick where your Fallout 4 plugins live. FO4IDE remembers your choice for next time.",
+    "mo2Heading": "Mod Organizer 2 (MO2) Folder",
+    "mo2Body": "Use this if you mod with MO2. Pick your MO2 instance folder (the one with mods/ and profiles/) to load your active modlist.",
+    "pickMo2": "Pick MO2 Folder...",
+    "useDetectedMo2": "Use Detected MO2",
+    "vanillaHeading": "Vanilla Fallout 4 / Data Folder",
+    "vanillaBody": "Use this for a vanilla install, Vortex, or mods placed straight inside your Fallout 4/Data folder.",
+    "loadGameData": "Load Game Data",
+    "pickGameData": "Pick Game / Data Folder..."
+  },
+  "settings": {
+    "title": "Settings",
+    "sectionLanguage": "Language",
+    "languageLabel": "Interface Language",
+    "languageHint": "Automatically detected from your system settings on first launch. Changes apply immediately."
+  },
+  "assistant": {
+    "title": "Robot helper",
+    "open": "Ask the robot helper",
+    "minimise": "Minimise the robot helper",
+    "clear": "Clear the conversation",
+    "hide": "Hide the robot",
+    "send": "Send",
+    "placeholder": "Ask about Fallout 4 modding or FO4IDE",
+    "greeting": "Hi, I am your FO4IDE robot helper. Ask me about masters, load order, ESL flags, cleaning, BA2 archives, previs, Papyrus, or how to use this tool.",
+    "starterEsl": "What is the ESL flag?",
+    "starterClean": "How do I clean ITM and UDR records?",
+    "starterPrevis": "Why did my edit break previs?",
+    "offlineIntro": "Here is what I found in the built-in help.",
+    "noMatch": "I could not find anything about that in the built-in help. Try different words, for example a record type, a tab name, or a term like masters or BA2.",
+    "noProviderHint": "For smarter answers, add an API key in Settings under AI Provider.",
+    "openLesson": "Open lesson: {{title}}",
+    "thinking": "Thinking…",
+    "aiNote": "Answer from your AI provider ({{provider}}), grounded in the built-in help.",
+    "aiFailed": "Your AI provider could not answer ({{error}}). The built-in help answer is above.",
+    "includeRecord": "Share the open record with my AI provider ({{title}})",
+    "settingShow": "Show the robot helper in the corner",
+    "settingUseAi": "Use my AI provider for robot answers when I have added one",
+    "settingHint": "The robot always answers from the built-in help. With a provider added above, it can also ask it. Your keys stay inside the app and are never sent to the page."
+  },
+  "tutorial": {
+    "title": "Tutorial",
+    "lessons": "Lessons",
+    "progress": "{{done}} of {{total}} lessons done",
+    "lessonOf": "Lesson {{current}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next lesson",
+    "finish": "Finish",
+    "markDone": "Mark as done",
+    "markNotDone": "Mark as not done",
+    "reset": "Reset progress",
+    "showMe": "Show me",
+    "empty": "No lessons are available.",
+    "openFromHelp": "Open the Tutorial"
+  },
+  "tour": {
+    "ariaLabel": "FO4IDE guided walkthrough",
+    "stepCount": "Step {{current}} of {{total}}",
+    "closeTooltip": "Close walkthrough",
+    "skipTour": "Skip tour",
+    "steps": {
+      "welcome-setup": {
+        "title": "Welcome to FO4IDE: First-Time Setup",
+        "body": "Start by loading your Fallout 4 game or modlist. Click Load Game / Mods to pick either your Mod Organizer 2 folder or your vanilla Fallout 4 Data folder in one place.",
+        "tip": "FO4IDE remembers your folder choice for next time.",
+        "action": "Choose Game / Mods Folder"
+      },
+      "quick-search": {
+        "title": "Quick Search (Ctrl + K)",
+        "body": "Search across everything from the top bar. Type a tool name, EditorID, FormID, or field name to jump straight to it.",
+        "tip": "Press Ctrl + K anytime from any workspace to focus the search bar."
+      },
+      "tools-tabs": {
+        "title": "Tools Menu & Docked Tabs",
+        "body": "Open any FO4IDE workspace from the Tools menu or the cards below. Every tool opens as a tab at the top and keeps your unsaved work when you switch tabs."
+      },
+      "records-page": {
+        "title": "Records & Conflict Browser",
+        "body": "Browse every loaded plugin, inspect overriding records in Conflict mode, scan for crash risks (broken FormLinks), and edit fields safely in memory before saving.",
+        "tip": "You can also reload or switch your MO2 / Data folder anytime from Load Game / Mods."
+      },
+      "cell-page": {
+        "title": "3D Cell Viewer",
+        "body": "Inspect interior and exterior cells in 3D, click placed references, review lighting and terrain, and make worldspace edits visually."
+      },
+      "nif-page": {
+        "title": "NIF 3D, Animations & World Tools",
+        "body": "Check mesh geometry, textures, materials, UVs, and Havok collisions here. Companion World & 3D tools (Animation HKX, LODGen, and Previs) live in the Tools menu."
+      },
+      "papyrus-page": {
+        "title": "Papyrus, Blueprints & Quest Editors",
+        "body": "Compile or decompile Papyrus scripts here. Use Blueprint for visual node scripting, and Editors to build quests, branching dialogue, and scenes."
+      },
+      "archive-page": {
+        "title": "Archives, SWF Interfaces & Audio",
+        "body": "Browse and extract BA2/BSA archives, inspect or edit Scaleform SWF menus in SWF / AS3, and preview or convert FUZ and xWMA audio in Audio."
+      },
+      "save-cleaner-page": {
+        "title": "Save Cleaner & Diagnostics",
+        "body": "Open Fallout 4 .fos savegames to inspect script instances and clean orphaned data safely. Use Debug Tools for diagnostics and suite runs."
+      },
+      "settings-finish": {
+        "title": "Settings, Updates & Replay Tour",
+        "body": "Configure auto-detected game paths, your AI assistant, and app updates in Settings. Need a refresher later? Open Help (?) or click Guided Tour on Home.",
+        "action": "Open Settings"
+      }
+    }
+  }
+}

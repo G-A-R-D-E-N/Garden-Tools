@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+early_access: false
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_filters:
+    - "!Radicle/tests/fixtures/**"
+    - "!**/node_modules/**"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!third_party/**"
+    - "!**/*.g.cs"
+  path_instructions:
+    - path: "Radicle/**/*.{h,hpp,c,cpp}"
+      instructions: |
+        Enforce Radicle C++ standards:
+        1. C ABI safety: Check c_api*.h for breaking changes (removals, signature or struct layout changes require RADICLE_ABI_MAJOR bump; additive exports bump RADICLE_ABI_MINOR).
+        2. Binary parser safety: Check bounds, integer overflow, and lifetime/ownership on ESP/ESM, BA2, NIF, HKX, PEX, and save file parsing.
+        3. Structure & hygiene: Flag mutual include cycles, files over 800 lines or 20 includes, and functions over 120 lines or 20 decision branches.
+    - path: "PluginEditTool/**/*.{ts,tsx,cpp,hpp}"
+      instructions: |
+        Verify FO4IDE UI/native RPC error handling, avoid silently clearing user state on error, use project-qualified keys where names can collide across files, and keep native files within 800 lines / 20 includes.
+
+chat:
+  auto_reply: true

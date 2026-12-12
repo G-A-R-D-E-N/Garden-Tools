@@ -1,0 +1,60 @@
+.slider-studio { font-size: 12.5px; }
+.slider-studio-files {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
+}
+.slider-studio-path { max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slider-studio-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(420px, 1fr) minmax(360px, 1.1fr); }
+.slider-studio-main { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border-color, #2b2b2b); }
+.slider-studio-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; overflow: auto; }
+.slider-studio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.slider-studio-bar .sidebar-action-btn { display: inline-flex; align-items: center; gap: 4px; }
+.slider-studio-spacer { flex: 1; }
+.slider-studio-search { flex: 1 1 140px; min-width: 120px; }
+.slider-studio-presets { flex: 1 1 180px; min-width: 160px; }
+.slider-studio-list {
+  flex: 1; min-height: 160px; overflow: auto; border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 6px; padding: 4px;
+}
+.slider-studio-group + .slider-studio-group { margin-top: 2px; }
+.slider-studio-group-head {
+  position: sticky; top: 0; z-index: 1; width: 100%; display: flex; align-items: center; gap: 6px; padding: 5px 6px;
+  border: none; border-radius: 4px; background: var(--bg-tertiary, #1c222d); color: var(--text-primary, #e8ecf2);
+  font-weight: 600; font-size: 12px; text-align: left; cursor: pointer;
+}
+.slider-studio-group-head:hover { background: var(--bg-hover, #262e3d); }
+.slider-studio-count { margin-left: auto; color: var(--text-muted, #667085); font-weight: 400; }
+.slider-studio-sliders, .slider-studio-shapes { list-style: none; margin: 0; padding: 0; }
+.slider-studio-shapes { max-height: 220px; overflow: auto; }
+.slider-studio-row {
+  display: grid; grid-template-columns: minmax(120px, 1fr) minmax(200px, 2fr) 22px; gap: 8px; align-items: center;
+  padding: 2px 6px; border-left: 2px solid transparent;
+}
+.slider-studio-row:hover { background: rgba(255, 255, 255, 0.03); }
+.slider-studio-row.changed { border-left-color: var(--accent-color, #34d399); }
+.slider-studio-row.unusable { opacity: 0.55; }
+.slider-studio-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slider-studio-tag { color: var(--text-muted, #667085); }
+.slider-studio-controls { display: flex; flex-direction: column; gap: 2px; }
+.slider-studio-pair { display: grid; grid-template-columns: auto 1fr 52px; gap: 6px; align-items: center; }
+.slider-studio-pair input[type='range'] { width: 100%; accent-color: var(--accent-color, #34d399); }
+.slider-studio-size { width: 30px; color: var(--text-muted, #667085); font-size: 11px; }
+.slider-studio-num { width: 52px; padding: 2px 4px; text-align: right; font-variant-numeric: tabular-nums; }
+.slider-studio-zap { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary, #98a2b3); }
+.slider-studio-reset {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0;
+  border: none; border-radius: 4px; background: transparent; color: var(--text-muted, #667085); cursor: pointer;
+}
+.slider-studio-reset:disabled { visibility: hidden; }
+.slider-studio-reset:hover { background: var(--bg-hover, #262e3d); color: var(--text-primary, #e8ecf2); }
+.slider-studio-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.slider-studio-table th, .slider-studio-table td { text-align: left; padding: 2px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.slider-studio-view { min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; overflow: auto; }
+.slider-studio-viewport { flex: 1 1 auto; min-height: 320px; display: flex; }
+.slider-studio-empty { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+.slider-studio-toggles { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; }
+.slider-studio-status { padding: 4px 14px 8px; border-top: 1px solid var(--border-color, #2b2b2b); min-height: 24px; }
+@media (max-width: 1000px) {
+  .slider-studio-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(280px, 0.8fr); }
+  .slider-studio-main { border-right: none; border-bottom: 1px solid var(--border-color, #2b2b2b); }
+}

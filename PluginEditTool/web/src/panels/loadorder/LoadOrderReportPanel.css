@@ -1,0 +1,99 @@
+.lor-modal {
+  width: 920px;
+  max-width: 94vw;
+  height: 82vh;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.lor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
+  align-items: flex-end;
+  font-size: 12px;
+}
+
+.lor-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lor-number,
+.lor-filter {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  background: transparent;
+  color: var(--text-color, #ddd);
+  font-size: 12.5px;
+}
+
+.lor-number { width: 90px; }
+.lor-filter { flex: 1; min-width: 160px; }
+
+.lor-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lor-empty {
+  padding: 16px 8px;
+  text-align: center;
+  color: var(--muted, #8a8f98);
+  font-size: 13px;
+}
+
+.lor-meters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.lor-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.lor-meter-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border-color, #2b2b2b);
+  overflow: hidden;
+}
+
+.lor-meter-fill { height: 100%; background: var(--accent-color, #4a90d9); }
+.lor-meter-full .lor-meter-fill { background: #d9a441; }
+.lor-meter-over .lor-meter-fill { background: #d9534f; }
+
+.lor-summary { font-size: 12.5px; color: var(--muted, #8a8f98); }
+
+.lor-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.lor-table th,
+.lor-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
+}
+
+.lor-sev { white-space: nowrap; }
+.lor-row-error .lor-sev { color: #d9534f; }
+.lor-row-warning .lor-sev { color: #d9a441; }
+.lor-code { font-family: monospace; font-size: 11.5px; }
+.lor-examples ul { margin: 4px 0 0; padding-left: 18px; word-break: break-all; }

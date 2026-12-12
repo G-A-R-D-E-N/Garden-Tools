@@ -1,0 +1,22 @@
+---
+import { nav, links } from '../site';
+import ThemeToggle from './ThemeToggle.astro';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="brand" href="/">
+      <img src="/garden-icon.png" alt="" width="28" height="28" />
+      <span>Garden</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+        <li><a href={links.github}>GitHub</a></li>
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
