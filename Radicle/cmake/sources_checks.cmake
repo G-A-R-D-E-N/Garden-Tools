@@ -1,0 +1,19 @@
+set(FO4_SOURCES_CHECKS
+  src/checks/conflict_kind.cpp
+  src/checks/struct_edit.cpp
+  src/checks/modgroups.cpp
+  src/checks/check_errors.cpp
+  src/checks/check_errors_records.cpp
+  src/checks/check_errors_quest.cpp
+  src/checks/check_errors_race.cpp
+  src/checks/check_errors_required.cpp
+  src/checks/check_dialogue.cpp
+  src/checks/check_quest.cpp
+  src/checks/plugin_diff.cpp
+  src/checks/reachability.cpp
+  src/checks/duplicate_formid.cpp
+  src/checks/plugin_validation.cpp
+  src/checks/plugin_validation_contract.cpp
+  src/diagnostics/crash_log.cpp
+  src/diagnostics/crash_log_resolve.cpp
+)

@@ -1,0 +1,104 @@
+{
+  "common": {
+    "close": "Schließen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "language": "Sprache",
+    "useSystemLanguage": "Systemsprache verwenden ({{lang}})",
+    "detectedFromSystem": "Automatisch von deinem Computer erkannt"
+  },
+  "topbar": {
+    "home": "Start",
+    "tools": "Werkzeuge",
+    "searchPlaceholder": "Werkzeuge, Einträge, Felder oder FormIDs suchen…",
+    "openSettings": "Einstellungen öffnen",
+    "openHelp": "Hilfe",
+    "newWindow": "Neues Fenster"
+  },
+  "toolhub": {
+    "kicker": "Fallout 4 Modding Studio",
+    "subtitle": "Einheitliche Arbeitsumgebung für 3D-Zellen, Meshes, Papyrus, SWF-Oberflächen, Archive und Konfliktlösung.",
+    "plugins": "Plugins",
+    "records": "Einträge",
+    "standaloneGameData": "Standard-Spieldaten",
+    "loadGameMods": "Spiel / Mods laden",
+    "browseRecords": "Einträge durchsuchen",
+    "guidedTour": "Geführte Tour",
+    "allTools": "Alle Werkzeuge",
+    "filterToolsPlaceholder": "Werkzeuge filtern..."
+  },
+  "loadGame": {
+    "dialogLabel": "Fallout 4 oder Mods laden",
+    "intro": "Wähle aus, wo deine Fallout 4-Plugins liegen. FO4IDE merkt sich deine Auswahl für das nächste Mal.",
+    "mo2Heading": "Mod Organizer 2 (MO2)-Ordner",
+    "mo2Body": "Nutze dies, wenn du mit MO2 moddest. Wähle deinen MO2-Instanzordner (mit mods/ und profiles/), um deine aktive Modliste zu laden.",
+    "pickMo2": "MO2-Ordner wählen...",
+    "useDetectedMo2": "Erkanntes MO2 verwenden",
+    "vanillaHeading": "Vanilla Fallout 4 / Data-Ordner",
+    "vanillaBody": "Nutze dies für eine Vanilla-Installation, Vortex oder Mods direkt im Ordner Fallout 4/Data.",
+    "loadGameData": "Spieldaten laden",
+    "pickGameData": "Spiel- / Data-Ordner wählen..."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "sectionLanguage": "Sprache",
+    "languageLabel": "Oberflächensprache",
+    "languageHint": "Wird beim ersten Start automatisch aus deinen Systemeinstellungen erkannt. Änderungen wirken sofort."
+  },
+  "tour": {
+    "ariaLabel": "FO4IDE-Einführung",
+    "stepCount": "Schritt {{current}} von {{total}}",
+    "closeTooltip": "Einführung schließen",
+    "skipTour": "Tour überspringen",
+    "steps": {
+      "welcome-setup": {
+        "title": "Willkommen bei FO4IDE: Ersteinrichtung",
+        "body": "Lade zuerst dein Fallout 4-Spiel oder deine Modliste. Klicke auf „Spiel / Mods laden“, um deinen Mod Organizer 2-Ordner oder deinen Vanilla-Data-Ordner auszuwählen.",
+        "tip": "FO4IDE merkt sich deine Ordnerauswahl für das nächste Mal.",
+        "action": "Spiel- / Mods-Ordner wählen"
+      },
+      "quick-search": {
+        "title": "Schnellsuche (Strg + K)",
+        "body": "Durchsuche alles über die obere Leiste. Gib einen Werkzeugnamen, eine EditorID, FormID oder ein Feld ein, um direkt dorthin zu springen.",
+        "tip": "Drücke jederzeit Strg + K, um die Suchleiste zu fokussieren."
+      },
+      "tools-tabs": {
+        "title": "Werkzeugmenü & angedockte Tabs",
+        "body": "Öffne jeden FO4IDE-Arbeitsbereich über das Menü „Werkzeuge“ oder die Karten unten. Jedes Werkzeug öffnet sich als Tab oben und behält ungespeicherte Änderungen."
+      },
+      "records-page": {
+        "title": "Einträge & Konflikt-Browser",
+        "body": "Durchsuche alle geladenen Plugins, prüfe überschriebene Einträge im Konfliktmodus, suche nach Absturzrisiken und bearbeite Felder sicher im Speicher.",
+        "tip": "Du kannst deinen MO2- oder Data-Ordner jederzeit über „Spiel / Mods laden“ wechseln."
+      },
+      "cell-page": {
+        "title": "3D-Zellenbetrachter",
+        "body": "Betrachte Innen- und Außenzellen in 3D, klicke auf platzierte Referenzen, prüfe Licht und Terrain und bearbeite Welten visuell."
+      },
+      "nif-page": {
+        "title": "NIF 3D, Animationen & Welt-Werkzeuge",
+        "body": "Prüfe Mesh-Geometrie, Texturen, Materialien, UVs und Havok-Kollisionen. Animation HKX, LODGen und Previs findest du im Werkzeugmenü."
+      },
+      "papyrus-page": {
+        "title": "Papyrus, Blueprints & Quest-Editoren",
+        "body": "Kompiliere oder dekompiliere Papyrus-Skripte. Nutze Blueprint für visuelles Skripting und Editoren für Quests, Dialoge und Szenen."
+      },
+      "archive-page": {
+        "title": "Archive, SWF-Oberflächen & Audio",
+        "body": "Durchsuche und entpacke BA2/BSA-Archive, bearbeite Scaleform-SWF-Menüs und konvertiere FUZ- und xWMA-Audio."
+      },
+      "save-cleaner-page": {
+        "title": "Save Cleaner & Diagnose",
+        "body": "Öffne Fallout 4-.fos-Spielstände, um Skriptinstanzen zu prüfen und verwaiste Daten sicher zu bereinigen."
+      },
+      "settings-finish": {
+        "title": "Einstellungen, Updates & Tour wiederholen",
+        "body": "Konfiguriere Spielpfade, KI-Assistenten und Updates in den Einstellungen. Du kannst die Tour jederzeit über Hilfe (?) oder Start neu starten.",
+        "action": "Einstellungen öffnen"
+      }
+    }
+  }
+}

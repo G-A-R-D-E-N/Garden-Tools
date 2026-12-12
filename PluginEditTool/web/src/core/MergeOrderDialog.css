@@ -1,0 +1,8 @@
+.mod-modal { width: 560px; max-width: 94vw; max-height: 88vh; display: flex; flex-direction: column; }
+.mod-bar { display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; }
+.mod-state { flex: 1; font-size: 12px; }
+.mod-list { margin: 10px 14px 0; padding: 0; list-style: none; max-height: 260px; overflow-y: auto; border: 1px solid var(--border-color, #2b2b2b); }
+.mod-row { display: flex; align-items: center; gap: 8px; padding: 3px 8px; font-size: 12px; cursor: grab; }
+.mod-row:hover { background: var(--hover-bg, rgba(255, 255, 255, 0.08)); }
+.mod-row.dragging { opacity: 0.5; }
+.mod-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

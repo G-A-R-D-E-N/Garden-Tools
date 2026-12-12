@@ -1,0 +1,561 @@
+import * as THREE from 'three';
+import type { NifEffectParams, ShapeMaterialData } from '../../nif/nifGeo';
+import { getCell } from '../../../core/backend';
+import { sourceModelPath } from './posedPath';
+
+export interface ShapeTextureRef { slot: number; path: string }
+
+export interface ShapeLike {
+  textureClamp?: number;
+  textures?: ShapeTextureRef[];
+  bgsmPath?: string;
+  material?: ShapeMaterialData;
+}
+
+export interface ShapeMapPaths {
+  diffuse?: string;
+  normal?: string;
+  smoothSpec?: string;
+  glow?: string;
+}
+
+export interface ShapeMaterialPlan {
+  side: 'front' | 'double';
+  alphaTest?: number;
+  transparent: boolean;
+  opacity: number;
+  roughness: number;
+  metalness: number;
+  emissive?: [number, number, number];
+  emissiveIntensity: number;
+  roughnessFromMap: boolean;
+}
+
+export const DEFAULT_ROUGHNESS = 0.8;
+export const DEFAULT_METALNESS = 0.1;
+export const GLOW_WITHOUT_EMIT_INTENSITY = 0.15;
+export const EMISSIVE_INTENSITY_MAX = 2;
+
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+function nonEmpty(path: string | undefined): string | undefined {
+  return path && path.trim() !== '' ? path : undefined;
+}
+
+export function shapeMapPaths(shape: ShapeLike): ShapeMapPaths {
+  const material = shape.material;
+  const slot = (index: number) => nonEmpty(shape.textures?.find(t => t.slot === index)?.path);
+  if (material) {
+    return {
+      diffuse: nonEmpty(material.diffuse) ?? slot(0),
+      normal: nonEmpty(material.normal) ?? slot(1),
+      smoothSpec: nonEmpty(material.smoothSpec),
+      glow: nonEmpty(material.glow),
+    };
+  }
+  return {
+    diffuse: slot(0),
+    normal: slot(1),
+  };
+}
+
+export function shapeMaterialPlan(shape: ShapeLike, hasSmoothSpecMap: boolean): ShapeMaterialPlan {
+  const material = shape.material;
+  const side: 'front' | 'double' = material ? (material.twoSided ? 'double' : 'front') : 'double';
+
+  const alphaTest = material?.alphaTest
+    ? Math.min(0.99, Math.max(0.01, material.alphaTestRef / 255))
+    : undefined;
+  const opacity = material && material.alpha > 0 ? clamp01(material.alpha) : 1;
+  const transparent = Boolean(material?.alphaBlend) && alphaTest === undefined;
+
+  const smoothness = material?.smoothness ?? 0;
+  const scalarRoughness = material && smoothness > 0 ? clamp01(1 - smoothness) : DEFAULT_ROUGHNESS;
+  const roughnessFromMap = hasSmoothSpecMap;
+
+  let emissive: [number, number, number] | undefined;
+  let emissiveIntensity = 1;
+  if (material?.emitEnabled) {
+    emissive = [...material.emittanceColor] as [number, number, number];
+    emissiveIntensity = material.emittanceMult > 0
+      ? Math.min(EMISSIVE_INTENSITY_MAX, material.emittanceMult)
+      : 1;
+  } else if (material && nonEmpty(material.glow)) {
+    emissive = [1, 1, 1];
+    emissiveIntensity = GLOW_WITHOUT_EMIT_INTENSITY;
+  }
+
+  return {
+    side,
+    alphaTest,
+    transparent,
+    opacity,
+    roughness: roughnessFromMap ? 1 : scalarRoughness,
+    metalness: DEFAULT_METALNESS,
+    emissive,
+    emissiveIntensity,
+    roughnessFromMap,
+  };
+}
+
+export interface TextureTiling { tileU: boolean; tileV: boolean }
+
+export const TILE_BOTH: TextureTiling = { tileU: true, tileV: true };
+
+export function shapeTextureTiling(shape: ShapeLike): TextureTiling {
+  const material = shape.material;
+  if (material && (material.tileU !== undefined || material.tileV !== undefined)) {
+    return { tileU: material.tileU !== false, tileV: material.tileV !== false };
+  }
+  const mode = shape.textureClamp;
+  if (mode === undefined || !Number.isInteger(mode) || mode < 0 || mode > 3) return TILE_BOTH;
+  return { tileU: (mode & 2) !== 0, tileV: (mode & 1) !== 0 };
+}
+
+export interface Disposable { dispose(): void }
+
+export interface TextureCache<T extends Disposable> {
+  acquire(key: string): Promise<T | null>;
+  release(key: string): void;
+  dispose(): void;
+  readonly isDisposed: boolean;
+  readonly size: number;
+  readonly bytes: number;
+}
+
+export interface TextureCacheOptions<T extends Disposable> {
+  maxCount: number;
+  maxBytes: number;
+  concurrency: number;
+  load: (key: string) => Promise<T | null>;
+  sizeOf: (value: T) => number;
+  negativeTtlMs?: number;
+  now?: () => number;
+}
+
+export const CELL_TEXTURE_CACHE_MAX = 2048;
+export const CELL_TEXTURE_CACHE_MAX_BYTES = 512 * 1024 * 1024;
+export const CELL_TEXTURE_CONCURRENCY = 8;
+export const CELL_TEXTURE_MAX_DIMENSION = 2048;
+export const CELL_TEXTURE_NEGATIVE_MAX = 4096;
+export const CELL_TEXTURE_NEGATIVE_TTL_MS = 60_000;
+
+interface Entry<T> { value: T | null; bytes: number; refs: number }
+interface Flight<T> { promise: Promise<T | null>; refs: number }
+
+export function createTextureCache<T extends Disposable>(options: TextureCacheOptions<T>): TextureCache<T> {
+  const maxCount = Math.max(1, Math.floor(options.maxCount));
+  const maxBytes = Math.max(0, options.maxBytes);
+  const concurrency = Math.max(1, Math.floor(options.concurrency));
+  const entries = new Map<string, Entry<T>>();
+  const flights = new Map<string, Flight<T>>();
+  const negatives = new Map<string, number>();
+  const negativeTtl = Math.max(0, options.negativeTtlMs ?? CELL_TEXTURE_NEGATIVE_TTL_MS);
+  const now = options.now ?? Date.now;
+  const waiting: (() => void)[] = [];
+  let active = 0;
+  let totalBytes = 0;
+  let disposed = false;
+
+  const takeSlot = () => new Promise<void>(resolve => {
+    if (active < concurrency) {
+      active++;
+      resolve();
+    } else {
+      waiting.push(() => { active++; resolve(); });
+    }
+  });
+  const freeSlot = () => {
+    active--;
+    waiting.shift()?.();
+  };
+
+  const rememberMiss = (key: string) => {
+    negatives.delete(key);
+    negatives.set(key, now() + negativeTtl);
+    while (negatives.size > CELL_TEXTURE_NEGATIVE_MAX) {
+      const oldest = negatives.keys().next();
+      if (oldest.done) break;
+      negatives.delete(oldest.value);
+    }
+  };
+  const knownMiss = (key: string): boolean => {
+    const expiry = negatives.get(key);
+    if (expiry === undefined) return false;
+    if (expiry > now()) return true;
+    negatives.delete(key);
+    return false;
+  };
+
+  const evict = () => {
+    for (const [key, entry] of entries) {
+      if (entries.size <= maxCount && totalBytes <= maxBytes) break;
+      if (entry.refs > 0) continue;
+      entries.delete(key);
+      totalBytes -= entry.bytes;
+      entry.value?.dispose();
+    }
+  };
+
+  const run = async (key: string): Promise<T | null> => {
+    await takeSlot();
+    if (disposed || !flights.get(key)?.refs) {
+      freeSlot();
+      flights.delete(key);
+      return null;
+    }
+    let value: T | null;
+    let failed = false;
+    try {
+      value = await options.load(key);
+    } catch {
+      value = null;
+      failed = true;
+    } finally {
+      freeSlot();
+    }
+    const flight = flights.get(key);
+    flights.delete(key);
+    if (disposed || !flight?.refs) {
+      value?.dispose();
+      return null;
+    }
+    if (!value) {
+      if (!failed) rememberMiss(key);
+      return null;
+    }
+    const bytes = Math.max(0, options.sizeOf(value));
+    entries.set(key, { value, bytes, refs: flight.refs });
+    totalBytes += bytes;
+    evict();
+    return value;
+  };
+
+  return {
+    get isDisposed() { return disposed; },
+    get size() { return entries.size; },
+    get bytes() { return totalBytes; },
+    acquire(key: string): Promise<T | null> {
+      if (disposed) return Promise.resolve(null);
+      const hit = entries.get(key);
+      if (hit) {
+        hit.refs++;
+        entries.delete(key);
+        entries.set(key, hit);
+        return Promise.resolve(hit.value);
+      }
+      if (knownMiss(key)) return Promise.resolve(null);
+      let flight = flights.get(key);
+      if (!flight) {
+        flight = { promise: Promise.resolve(null), refs: 0 };
+        flights.set(key, flight);
+        flight.promise = run(key);
+      }
+      flight.refs++;
+      return flight.promise;
+    },
+    release(key: string): void {
+      const hit = entries.get(key);
+      if (hit) {
+        hit.refs = Math.max(0, hit.refs - 1);
+        evict();
+        return;
+      }
+      const flight = flights.get(key);
+      if (flight) flight.refs = Math.max(0, flight.refs - 1);
+    },
+    dispose(): void {
+      disposed = true;
+      for (const entry of entries.values()) entry.value?.dispose();
+      entries.clear();
+      negatives.clear();
+      totalBytes = 0;
+    },
+  };
+}
+
+
+export function reconstructNormalZ(rgba: Uint8ClampedArray): void {
+  for (let i = 0; i + 3 < rgba.length; i += 4) {
+    const x = rgba[i] / 255 * 2 - 1;
+    const yDirectX = rgba[i + 1] / 255 * 2 - 1;
+    const yOpenGL = -yDirectX;
+    const z = Math.sqrt(Math.max(0, 1 - x * x - yOpenGL * yOpenGL));
+    rgba[i + 1] = 255 - rgba[i + 1];
+    rgba[i + 2] = Math.round((z * 0.5 + 0.5) * 255);
+    rgba[i + 3] = 255;
+  }
+}
+
+export function glossToRoughnessInPlace(rgba: Uint8ClampedArray): void {
+  for (let i = 0; i + 3 < rgba.length; i += 4) {
+    rgba[i + 1] = 255 - rgba[i + 1];
+  }
+}
+
+export function estimateTextureBytes(width: number, height: number): number {
+  return width * height * 4 * (4 / 3);
+}
+
+export type PixelTransform = (rgba: Uint8ClampedArray) => void;
+
+export function fitSize(width: number, height: number, maxDimension: number): { width: number; height: number } {
+  const longest = Math.max(width, height);
+  if (!(longest > maxDimension) || !(maxDimension > 0)) return { width, height };
+  const scale = maxDimension / longest;
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+  };
+}
+
+export function textureBytes(texture: THREE.Texture): number {
+  const image = texture.image as { width?: number; height?: number } | undefined;
+  return estimateTextureBytes(image?.width ?? 0, image?.height ?? 0);
+}
+
+export function applyTextureTiling(tex: THREE.Texture, tiling: TextureTiling): void {
+  tex.wrapS = tiling.tileU ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+  tex.wrapT = tiling.tileV ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+}
+
+export type TextureKind = 'plain' | 'normal' | 'gloss';
+
+export function textureKey(kind: TextureKind, tiling: TextureTiling, rel: string): string {
+  return `${kind}|${tiling.tileU ? 1 : 0}${tiling.tileV ? 1 : 0}|${rel.toLowerCase()}`;
+}
+
+export function parseTextureKey(key: string): { kind: string; tiling: TextureTiling; rel: string } {
+  const first = key.indexOf('|');
+  const second = key.indexOf('|', first + 1);
+  const tag = key.slice(first + 1, second);
+  return {
+    kind: key.slice(0, first),
+    tiling: { tileU: tag[0] !== '0', tileV: tag[1] !== '0' },
+    rel: key.slice(second + 1),
+  };
+}
+
+async function decodeTexture(
+  url: string,
+  transform: PixelTransform | undefined,
+  colorSpace: THREE.ColorSpace,
+  tiling: TextureTiling,
+): Promise<THREE.DataTexture> {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const { width, height } = fitSize(image.naturalWidth, image.naturalHeight, CELL_TEXTURE_MAX_DIMENSION);
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) throw new Error('2d canvas unavailable');
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image, 0, 0, width, height);
+  const pixels = context.getImageData(0, 0, width, height);
+  transform?.(pixels.data);
+  const tex = new THREE.DataTexture(new Uint8Array(pixels.data.buffer), width, height, THREE.RGBAFormat);
+  tex.flipY = false;
+  tex.colorSpace = colorSpace;
+  applyTextureTiling(tex, tiling);
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 4;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+export function loadPlainTexture(
+  url: string,
+  colorSpace: THREE.ColorSpace,
+  tiling: TextureTiling = TILE_BOTH,
+): Promise<THREE.Texture> {
+  return decodeTexture(url, undefined, colorSpace, tiling);
+}
+
+export function loadTransformedTexture(
+  url: string,
+  transform: PixelTransform,
+  colorSpace: THREE.ColorSpace,
+  tiling: TextureTiling = TILE_BOTH,
+): Promise<THREE.Texture> {
+  return decodeTexture(url, transform, colorSpace, tiling);
+}
+
+export interface CellTextureReport {
+  materialNotFound: number;
+  noPath: Map<string, number>;
+  missing: Map<string, number>;
+}
+
+export const TEXTURE_REPORT_TOP = 10;
+
+export function createTextureReport(): CellTextureReport {
+  return { materialNotFound: 0, noPath: new Map(), missing: new Map() };
+}
+
+export function snapshotTextureReport(report: CellTextureReport): CellTextureReport {
+  return {
+    materialNotFound: report.materialNotFound,
+    noPath: new Map(report.noPath),
+    missing: new Map(report.missing),
+  };
+}
+
+function bump(counts: Map<string, number>, key: string): void {
+  counts.set(key, (counts.get(key) ?? 0) + 1);
+}
+
+export function countMaterialNotFound(report: CellTextureReport): void {
+  report.materialNotFound++;
+}
+
+export function countNoPath(report: CellTextureReport, shaderType: string): void {
+  bump(report.noPath, shaderType);
+}
+
+export function countMissing(report: CellTextureReport, path: string): void {
+  bump(report.missing, path);
+}
+
+export function topMissing(report: CellTextureReport, limit = TEXTURE_REPORT_TOP): [string, number][] {
+  return [...report.missing.entries()]
+    .sort(([pathA, countA], [pathB, countB]) => countB - countA || pathA.localeCompare(pathB))
+    .slice(0, limit);
+}
+
+export function formatTextureReport(report: CellTextureReport): string[] {
+  const lines: string[] = [];
+  if (report.materialNotFound > 0) {
+    const n = report.materialNotFound;
+    lines.push(`${n} material${n === 1 ? '' : 's'} not found (bgsm path set, no material resolved)`);
+  }
+  const shaders = [...report.noPath.entries()].sort(([a], [b]) => a.localeCompare(b));
+  for (const [shaderType, n] of shaders) {
+    lines.push(`${n} shape${n === 1 ? '' : 's'} with no diffuse path, shader ${shaderType}`);
+  }
+  const top = topMissing(report);
+  if (top.length > 0) {
+    lines.push(`Missing textures, top ${top.length} of ${report.missing.size}:`);
+    for (const [path, n] of top) lines.push(`  ${path} (x${n})`);
+  }
+  return lines;
+}
+
+export const EFFECT_DEFAULT_ALPHA = 0.15;
+export const EFFECT_FLAG = 'cellEffect';
+const ALPHA_DST_ZERO = 0;
+
+export interface EffectFalloff {
+  startAngle: number;
+  stopAngle: number;
+  startOpacity: number;
+  stopOpacity: number;
+}
+
+export interface EffectMaterialPlan {
+  colour: [number, number, number];
+  opacity: number;
+  additive: boolean;
+  twoSided: boolean;
+  vertexAlpha: boolean;
+  falloff: EffectFalloff | null;
+}
+
+export function effectMaterialPlan(effect: NifEffectParams | undefined): EffectMaterialPlan {
+  if (!effect) {
+    return {
+      colour: [1, 1, 1], opacity: EFFECT_DEFAULT_ALPHA, additive: true, twoSided: true, vertexAlpha: false, falloff: null,
+    };
+  }
+  const [r, g, b, a] = effect.baseColor;
+  const scale = Number.isFinite(effect.baseColorScale) ? effect.baseColorScale : 1;
+  return {
+    colour: [clamp01(r * scale), clamp01(g * scale), clamp01(b * scale)],
+    opacity: clamp01(a),
+    additive: (effect.alphaDstBlend ?? ALPHA_DST_ZERO) === ALPHA_DST_ZERO,
+    twoSided: effect.twoSided === true,
+    vertexAlpha: effect.vertexAlpha === true,
+    falloff: effect.useFalloff
+      ? {
+        startAngle: effect.falloffStartAngle,
+        stopAngle: effect.falloffStopAngle,
+        startOpacity: effect.falloffStartOpacity,
+        stopOpacity: effect.falloffStopOpacity,
+      }
+      : null,
+  };
+}
+
+const COLOUR_BLOCK = [
+  '#ifdef USE_COLOR',
+  '  diffuseColor.rgb *= vColor.rgb;',
+  '  #ifdef USE_COLOR_ALPHA',
+  '    diffuseColor.a *= mix(1.0, vColor.a, fxVertexAlpha);',
+  '  #endif',
+  '#endif',
+].join('\n');
+
+function falloffBlock(): string {
+  return [
+    'float fxNdotV = clamp(abs(dot(normalize(fxViewNormal), normalize(-fxViewPos))), 0.0, 1.0);',
+    'float fxDenom = fxFalloff.y - fxFalloff.x;',
+    'float fxT = clamp((fxNdotV - fxFalloff.x) / (abs(fxDenom) < 0.0001 ? 0.0001 : fxDenom), 0.0, 1.0);',
+    'diffuseColor.a *= mix(fxFalloff.z, fxFalloff.w, fxT);',
+  ].join('\n');
+}
+
+function patchEffectShader(shader: THREE.WebGLProgramParametersWithUniforms, plan: EffectMaterialPlan): void {
+  const falloff = plan.falloff;
+  shader.uniforms.fxVertexAlpha = { value: plan.vertexAlpha ? 1 : 0 };
+  shader.uniforms.fxFalloff = {
+    value: falloff
+      ? new THREE.Vector4(falloff.startAngle, falloff.stopAngle, falloff.startOpacity, falloff.stopOpacity)
+      : new THREE.Vector4(0, 1, 1, 1),
+  };
+  const varyings = 'varying vec3 fxViewNormal;\nvarying vec3 fxViewPos;';
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', `#include <common>\n${varyings}`)
+    .replace('#include <project_vertex>', '#include <project_vertex>\nfxViewPos = mvPosition.xyz;\nfxViewNormal = normalMatrix * normal;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', `#include <common>\n${varyings}\nuniform float fxVertexAlpha;\nuniform vec4 fxFalloff;`)
+    .replace('#include <color_fragment>', COLOUR_BLOCK)
+    .replace('#include <opaque_fragment>', `${falloff ? falloffBlock() : ''}\n#include <opaque_fragment>`);
+}
+
+export function makeCellEffectMaterial(effect: NifEffectParams | undefined): THREE.MeshBasicMaterial {
+  const plan = effectMaterialPlan(effect);
+  const mat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color().setRGB(...plan.colour),
+    opacity: plan.opacity,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    side: plan.twoSided ? THREE.DoubleSide : THREE.FrontSide,
+    blending: plan.additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+  });
+  mat.userData[EFFECT_FLAG] = true;
+  mat.customProgramCacheKey = () => (plan.falloff ? 'cell-effect-falloff' : 'cell-effect');
+  mat.onBeforeCompile = shader => patchEffectShader(shader, plan);
+  return mat;
+}
+
+export function setCellEffectsVisible(root: THREE.Object3D, visible: boolean): void {
+  root.traverse(obj => {
+    if (!(obj instanceof THREE.Mesh)) return;
+    const mat = obj.material;
+    if (!Array.isArray(mat) && mat.userData[EFFECT_FLAG] === true) mat.visible = visible;
+  });
+}
+
+export function isMeshPickable(mesh: THREE.Mesh): boolean {
+  return mesh.visible && (Array.isArray(mesh.material) || mesh.material.visible);
+}
+
+export async function loadCellTexture(modelPath: string, relTexPath: string): Promise<string> {
+  const c = getCell();
+  if (!c) throw new Error('The cell host is not connected');
+  return c.GetTexture(sourceModelPath(modelPath), relTexPath);
+}

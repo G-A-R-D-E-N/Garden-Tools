@@ -1,0 +1,7 @@
+Radicle/src/schema/generated/*.cpp text eol=lf
+*.md text eol=lf
+Radicle/testdata/swf/*.txt text eol=lf
+Radicle/src/schema/generated/*.hpp text eol=lf
+Radicle/schema/fallout4/xedit_count_paths.json text eol=lf
+Radicle/schema/fallout4/xedit_sorted_arrays.json text eol=lf
+Radicle/schema/fallout4/xedit_conflict_marks.json text eol=lf

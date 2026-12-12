@@ -1,0 +1,29 @@
+.scalar-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.scalar-flag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.scalar-flags-cell summary {
+  cursor: pointer;
+}
+
+.scalar-pills { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; }
+.scalar-pill {
+  padding: 0 6px; border-radius: 999px; font-size: 10px; line-height: 15px;
+  font-family: 'Inter', sans-serif; font-weight: 600; white-space: nowrap;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 35%, transparent);
+}
+.scalar-pill-none { color: var(--text-muted); font-style: italic; }

@@ -1,0 +1,21 @@
+set(FO4_SOURCES_ENVIRONMENT
+  src/environment/base_records.cpp
+  src/environment/cell_search.cpp
+  src/environment/cell_terrain.cpp
+  src/environment/world_heightmap.cpp
+  src/environment/dialogue.cpp
+  src/environment/environment.cpp
+  src/environment/gameplay_systems.cpp
+  src/environment/idle_tree.cpp
+  src/environment/localized_save.cpp
+  src/environment/navmesh.cpp
+  src/environment/navmesh_audit.cpp
+  src/environment/package_procedure.cpp
+  src/environment/package_rules.cpp
+  src/environment/placed.cpp
+  src/environment/terrain.cpp
+  src/environment/typed_ui_audio_decoders.cpp
+  src/environment/ui_hud_barter_decoders.cpp
+  src/environment/world.cpp
+  src/environment/world_nav_workshop.cpp
+)

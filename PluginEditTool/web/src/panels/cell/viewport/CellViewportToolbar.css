@@ -1,0 +1,33 @@
+.cell-tool-bar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: calc(100% - 130px);
+  font-size: 11px;
+}
+.cell-tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cell-tool-bar button[aria-pressed='true'] { background: rgba(89, 208, 255, 0.28); border-color: rgba(89, 208, 255, 0.7); }
+.cell-tool-number {
+  width: 54px; padding: 2px 4px; font-size: 11px; color: inherit;
+  background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 4px;
+}
+.cell-tool-range { width: auto; }
+.cell-tool-count { padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.55); color: #c8ccd4; }
+.cell-tool-sheet-wrap {
+  max-height: 60vh; overflow: auto; padding: 6px 8px; border-radius: 6px;
+  background: rgba(14, 15, 18, 0.92); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.cell-tool-sheet { border-collapse: collapse; font-size: 11px; color: #c8ccd4; }
+.cell-tool-sheet td { padding: 1px 8px 1px 0; vertical-align: top; }
+.cell-tool-sheet kbd {
+  font-family: ui-monospace, monospace; font-size: 10px; padding: 1px 4px; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); white-space: nowrap;
+}
+.cell-marquee {
+  position: fixed; z-index: 1000; pointer-events: none; box-sizing: border-box;
+  border: 1px solid #59d0ff; background: rgba(89, 208, 255, 0.12);
+}
