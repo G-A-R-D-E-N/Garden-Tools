@@ -1,0 +1,157 @@
+.assistant-root {
+  position: fixed;
+  right: 18px;
+  bottom: 44px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.assistant-root > * { pointer-events: auto; }
+
+.assistant-robot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-dim, #10b981);
+  background: var(--bg-elevated, #222936);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  animation: assistant-bob 3.2s ease-in-out infinite;
+}
+
+.assistant-robot:hover,
+.assistant-robot:focus-visible {
+  background: var(--bg-hover, #262e3d);
+  outline: 2px solid var(--accent-color, #34d399);
+  outline-offset: 2px;
+}
+
+.assistant-robot.open { animation: none; }
+
+@keyframes assistant-bob {
+  0%, 70%, 100% { transform: translateY(0); }
+  80% { transform: translateY(-5px) rotate(-6deg); }
+  90% { transform: translateY(0) rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-robot { animation: none; }
+}
+
+.assistant-window {
+  width: min(380px, calc(100vw - 36px));
+  height: min(520px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary, #151921);
+  color: var(--text-primary, #e8ecf2);
+  border: 1px solid var(--accent-dim, #10b981);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.assistant-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--bg-tertiary, #1c222d);
+  border-bottom: 1px solid var(--bg-hover, #262e3d);
+}
+
+.assistant-title { flex: 1; font-weight: 600; }
+
+.assistant-icon {
+  display: inline-flex;
+  padding: 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary, #98a2b3);
+  cursor: pointer;
+}
+
+.assistant-icon:hover,
+.assistant-icon:focus-visible { background: var(--bg-hover, #262e3d); color: var(--text-primary, #e8ecf2); }
+
+.assistant-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assistant-msg {
+  max-width: 92%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.assistant-msg p { margin: 0 0 6px; }
+.assistant-msg > :last-child { margin-bottom: 0; }
+.assistant-msg pre { overflow-x: auto; padding: 6px; border-radius: 6px; background: var(--bg-canvas, #0b0d10); }
+.assistant-msg code { font-size: 12px; }
+.assistant-msg.user { align-self: flex-end; background: var(--accent-dim, #10b981); color: #04130d; }
+.assistant-msg.bot { align-self: flex-start; background: var(--bg-tertiary, #1c222d); }
+.assistant-thinking { color: var(--text-secondary, #98a2b3); font-style: italic; }
+.assistant-note { color: var(--text-muted, #667085); font-size: 11px; }
+
+.assistant-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.assistant-chip,
+.assistant-lesson {
+  margin: 4px 6px 0 0;
+  padding: 4px 8px;
+  border: 1px solid var(--accent-dim, #10b981);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-color, #34d399);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.assistant-chip:hover,
+.assistant-lesson:hover,
+.assistant-chip:focus-visible,
+.assistant-lesson:focus-visible { background: var(--accent-glow, rgba(52, 211, 153, 0.14)); }
+
+.assistant-form { padding: 8px 10px 10px; border-top: 1px solid var(--bg-hover, #262e3d); }
+
+.assistant-context { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--text-secondary, #98a2b3); font-size: 12px; }
+
+.assistant-input-row { display: flex; gap: 6px; }
+
+.assistant-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--bg-hover, #262e3d);
+  border-radius: 8px;
+  background: var(--bg-primary, #101318);
+  color: inherit;
+}
+
+.assistant-send {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-dim, #10b981);
+  color: #04130d;
+  cursor: pointer;
+}
+
+.assistant-send:disabled { opacity: 0.5; cursor: default; }

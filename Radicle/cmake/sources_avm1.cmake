@@ -1,0 +1,14 @@
+set(FO4_SOURCES_AVM1
+  src/avm1/opcodes.cpp
+  src/avm1/decode.cpp
+  src/avm1/encode.cpp
+  src/avm1/edit.cpp
+  src/avm1/disassembly.cpp
+  src/avm1/control_ops.cpp
+  src/avm1/function_ops.cpp
+  src/avm1/interpreter.cpp
+  src/avm1/misc_ops.cpp
+  src/avm1/object_ops.cpp
+  src/avm1/text_ops.cpp
+  src/avm1/timeline_ops.cpp
+)

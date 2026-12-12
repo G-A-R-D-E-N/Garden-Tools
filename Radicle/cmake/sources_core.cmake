@@ -1,0 +1,20 @@
+set(FO4_SOURCES_CORE
+  src/core/ini.cpp
+  src/core/plugin_key.cpp
+  src/text/encoding.cpp
+  src/text/bounded_regex.cpp
+  src/save/f4se_cosave.cpp
+  src/save/map_markers.cpp
+  src/save/papyrus_section.cpp
+  src/save/save_cleaner.cpp
+  src/save/save_file.cpp
+  src/save/save_header.cpp
+  src/actor_state/actor_state.cpp
+  src/core/formid.cpp
+  src/binary/cursor.cpp
+  src/io/atomic_write.cpp
+  src/io/path_alias.cpp
+  src/io/sha256.cpp
+  src/localization/strings.cpp
+  src/seq/seq.cpp
+)

@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../site';
+const tools = [
+  ['Records', 'Plugin tree, conflict matrix and structured form editor.'],
+  ['Spreadsheet', 'Edit many records of one type in a table.'],
+  ['Masters', 'Inspect masters, clean unused ones and toggle ESL flags.'],
+  ['Cell Viewer', '3D view of interior and exterior cells with placed references.'],
+  ['NIF 3D', 'Inspect geometry, materials, collisions and UVs in meshes.'],
+  ['Animation', 'Preview Havok skeletons, bone rigs and clips.'],
+  ['Papyrus', 'Compile, decompile, type-check and browse scripts.'],
+  ['Blueprint', 'A visual node graph that compiles to Papyrus.'],
+  ['SWF / AS3', 'Inspect and edit Scaleform menus and their ActionScript 3.'],
+  ['Editors', 'Author quests, dialogue trees and scenes.'],
+  ['Archives', 'List, extract, compare and pack BA2 archives.'],
+  ['Audio', 'Convert between WAV, xWMA and FUZ voice files.'],
+  ['LODGen', 'Plan and inspect worldspace LOD bakes.'],
+  ['Previs', 'Audit broken precombined geometry in a load order.'],
+  ['Save Cleaner', 'Inspect and clean Fallout 4 saves.'],
+];
+---
+<Base title="FO4IDE" description="FO4IDE is a native Fallout 4 plugin editor with conflict tools, Papyrus, archives, cleaning and an MCP server.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>FO4IDE</h1>
+      <p>A native editor for Fallout 4 plugins. Browse and edit records across your load order, find and fix conflicts, clean plugins, work on scripts, meshes and archives, and let an AI client drive it over MCP.</p>
+      <div class="btn-row">
+        <a class="btn" href="#download">Download</a>
+        <a class="btn btn--ghost" href="/guides/getting-started/">Getting started</a>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="who">
+      <div class="split">
+        <div class="block">
+          <h2 id="who" style="font-size: var(--step-2)">Who it is for</h2>
+          <p>Modders who build, patch and clean plugins, and script authors who want one tool for records, Papyrus and assets. It runs standalone and does not need xEdit or the .NET runtime.</p>
+          <p>It reads and writes real <code>.esp</code>, <code>.esm</code> and <code>.esl</code> files. Reading, parsing, remapping and conflict analysis come from <a href="/radicle/">Radicle</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features">
+      <div class="section__head"><h2 id="features">What it does</h2></div>
+      <div class="split split--3">
+        <div class="block"><h3>Records and conflicts</h3><p>Browse every plugin in your MO2 profile. Scan conflicts, compare versions of a record, and copy winners into a patch.</p><a class="more" href="/guides/load-order/">Load order guide</a></div>
+        <div class="block"><h3>Safe edits</h3><p>Edits stay in memory until you save. Saves are atomic, and official and CC plugins cannot be written.</p><a class="more" href="/guides/editing-records/">Editing guide</a></div>
+        <div class="block"><h3>Cleaning and checking</h3><p>Remove ITM records, undelete and disable deleted references, clean masters, and check for errors.</p><a class="more" href="/guides/cleaning/">Cleaning guide</a></div>
+        <div class="block"><h3>Papyrus</h3><p>A built-in compiler and decompiler, plus a visual editor that shows a script as a node graph.</p></div>
+        <div class="block"><h3>Assets</h3><p>View meshes and cells in 3D, and list, extract, compare and pack BA2 archives.</p><a class="more" href="/guides/ba2-packing/">BA2 guide</a></div>
+        <div class="block"><h3>Automation</h3><p>Over 360 MCP tools, and a command-line checker you can run in a build script.</p><a class="more" href="/guides/mcp-automation/">MCP guide</a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tools">
+      <div class="section__head">
+        <h2 id="tools">Tools in the hub</h2>
+        <p>The Tool Hub groups tools into World and 3D, Records and Data, Scripts and UI, Assets and Audio, and Diagnostics.</p>
+      </div>
+      <dl class="facts">
+        {tools.map(([n, d]) => (<><dt>{n}</dt><dd>{d}</dd></>))}
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="download">
+      <div class="section__head">
+        <h2 id="download">Download</h2>
+        <p>FO4IDE is alpha software. Back up your plugins and saves before you write to them. The links go to the Garden-Tools repository on GitHub; check its Releases page for builds, which may not be published yet.</p>
+      </div>
+      <div class="btn-row"><a class="btn" href={links.releases}>Releases page on GitHub</a><a class="btn btn--ghost" href={links.tools}>Source code</a></div>
+    </section>
+
+    <section class="section" aria-labelledby="req">
+      <div class="section__head"><h2 id="req">System requirements</h2></div>
+      <dl class="facts">
+        <dt>Windows</dt><dd>Windows 10 or 11, 64-bit, with the Microsoft Edge WebView2 Runtime and the Visual C++ 2015-2022 Redistributable (both x64).</dd>
+        <dt>Linux</dt><dd>A <code>.deb</code> package for 64-bit systems. The UI opens in your default browser. Linux support is new and lightly tested.</dd>
+        <dt>Game</dt><dd>Your own copy of Fallout 4. Radicle's load-order and archive support is documented for the original, Next Gen and Anniversary builds.</dd>
+        <dt>Optional</dt><dd>Mod Organizer 2. Archive2 and the Papyrus compiler from the Creation Kit for packing archives and some Papyrus imports.</dd>
+        <dt>Memory and disk</dt><dd>No figure is documented yet. Large load orders need a lot of memory.</dd>
+        <dt>Licence</dt><dd>GPL-3.0. No Bethesda assets are included.</dd>
+      </dl>
+    </section>
+  </div>
+</Base>

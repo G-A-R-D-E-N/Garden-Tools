@@ -1,0 +1,69 @@
+.active-file {
+  position: relative;
+  margin-right: 6px;
+}
+
+.active-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+  background: transparent;
+  color: var(--text-muted, inherit);
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.active-file-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active-file-chip.on {
+  color: var(--accent-info, inherit);
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.active-file-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.active-file-item {
+  text-align: left;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.active-file-item:hover,
+.active-file-item.on {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.active-file-clear {
+  opacity: 0.75;
+}
+
+.active-file-empty {
+  padding: 6px 8px;
+  font-size: 12px;
+  opacity: 0.75;
+}
