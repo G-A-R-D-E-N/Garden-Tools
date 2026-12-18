@@ -1,0 +1,318 @@
+name: Radicle Release
+
+# Lives on the public mirror's default branch (G-A-R-D-E-N/Garden-Tools main) so
+# prebuilt Radicle C ABI binaries (radicle_c) for Windows x64 and Linux x64 build
+# on free public GitHub-hosted runners and publish to G-A-R-D-E-N/GardenTools
+# releases without consuming private-repo Actions minutes.
+#
+# Release tag: radicle-<sha10>
+# Assets:
+#   - radicle-win64.zip          (contains radicle.dll)
+#   - radicle-win64.zip.sha256
+#   - radicle-linux64.zip        (contains libradicle.so, radicle-regex-worker, libradicle-regex-runtime.so)
+#   - radicle-linux64.zip.sha256
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit SHA, tag, or branch on G-A-R-D-E-N/GardenTools to build and publish (defaults to main)
+        type: string
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radicle-release-${{ inputs.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  resolve-ref:
+    name: Resolve Radicle commit
+    runs-on: ubuntu-24.04
+    environment: garden-tools-ci
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.meta.outputs.commit }}
+      sha10: ${{ steps.meta.outputs.sha10 }}
+      tag: ${{ steps.meta.outputs.tag }}
+      abi: ${{ steps.meta.outputs.abi }}
+    env:
+      INPUT_REF: ${{ inputs.ref || 'main' }}
+    steps:
+      - name: Validate ref input
+        run: |
+          if [[ -n "$INPUT_REF" && ( ! "$INPUT_REF" =~ ^[0-9A-Za-z][0-9A-Za-z._/-]*$ || "$INPUT_REF" == *..* ) ]]; then
+            echo "::error::ref must start with a letter or digit, contain only letters, digits, dot, underscore, slash or hyphen, and have no .. sequence"
+            exit 1
+          fi
+
+      - name: Check out target ref from G-A-R-D-E-N/GardenTools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: G-A-R-D-E-N/GardenTools
+          ref: ${{ inputs.ref || 'main' }}
+          token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve commit SHA and Radicle ABI
+        id: meta
+        run: |
+          commit="$(git rev-parse HEAD | tr '[:upper:]' '[:lower:]')"
+          sha10="${commit:0:10}"
+          tag="radicle-${sha10}"
+          abi="$(python3 -c 'import pathlib, re; text = pathlib.Path("Radicle/include/fo4/c_api.h").read_text(encoding="utf-8"); major = re.search(r"^[ \t]*#define[ \t]+RADICLE_ABI_MAJOR[ \t]+([0-9]+)", text, re.MULTILINE); minor = re.search(r"^[ \t]*#define[ \t]+RADICLE_ABI_MINOR[ \t]+([0-9]+)", text, re.MULTILINE); print(major.group(1) + "." + minor.group(1) if major and minor else "")')"
+          if [[ ! "$abi" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::could not parse RADICLE_ABI_MAJOR and RADICLE_ABI_MINOR from Radicle/include/fo4/c_api.h"
+            exit 1
+          fi
+          {
+            echo "commit=$commit"
+            echo "sha10=$sha10"
+            echo "tag=$tag"
+            echo "abi=$abi"
+          } >> "$GITHUB_OUTPUT"
+          echo "Resolved $tag ($commit, ABI $abi)"
+
+  build-windows:
+    name: Build radicle_c (Windows x64)
+    needs: resolve-ref
+    runs-on: windows-latest
+    environment: garden-tools-ci
+    timeout-minutes: 60
+    env:
+      CCACHE_DIR: C:\ccache
+      CCACHE_MAXSIZE: 2G
+      CCACHE_NOHASHDIR: "1"
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+    steps:
+      - name: Check out resolved commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: G-A-R-D-E-N/GardenTools
+          ref: ${{ needs.resolve-ref.outputs.commit }}
+          token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install ccache
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/install-ccache-windows.ps1
+
+      - name: Restore and save ccache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: C:\ccache
+          key: ccache-radicle-release-windows-${{ needs.resolve-ref.outputs.commit }}
+          restore-keys: ccache-radicle-release-windows-
+
+      - name: Set up MSVC, Ninja and ccache
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup-msvc-ccache.ps1
+
+      - name: Pinned zlib source (cached)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/pinned-zlib-windows.ps1
+
+      - name: Configure and build radicle_c (Release)
+        shell: powershell
+        run: |
+          $launcher = @()
+          if ($env:CCACHE) {
+            $launcher = @("-DCMAKE_C_COMPILER_LAUNCHER=$env:CCACHE", "-DCMAKE_CXX_COMPILER_LAUNCHER=$env:CCACHE")
+          }
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            cmake -S Radicle -B build\radicle-release -G Ninja `
+              -DCMAKE_BUILD_TYPE=Release `
+              -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON `
+              "-DFETCHCONTENT_SOURCE_DIR_RADICLE_ZLIB=$env:ZLIB_SRC" `
+              -DRADICLE_SHARED=OFF `
+              -DRADICLE_BUILD_TESTS=OFF `
+              -DRADICLE_BUILD_TOOLS=OFF `
+              @launcher
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 3) {
+              Write-Output "::error::cmake configure failed after 3 attempts"
+              exit 1
+            }
+            Start-Sleep -Seconds (30 * $attempt)
+          }
+          cmake --build build\radicle-release --target radicle_c
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path -LiteralPath 'build\radicle-release\radicle.dll' -PathType Leaf)) {
+            Write-Output '::error::expected build\radicle-release\radicle.dll was not produced'
+            exit 1
+          }
+
+      - name: Package radicle-win64.zip and checksum
+        shell: powershell
+        run: |
+          $dist = 'dist'
+          $stage = Join-Path $dist 'win64'
+          $zip = Join-Path $dist 'radicle-win64.zip'
+          $shaFile = Join-Path $dist 'radicle-win64.zip.sha256'
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $dist
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item -LiteralPath 'build\radicle-release\radicle.dll' -Destination $stage -Force
+          Compress-Archive -Path (Join-Path $stage 'radicle.dll') -DestinationPath $zip -Force
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          [IO.File]::WriteAllText($shaFile, "$hash  radicle-win64.zip`n", [Text.UTF8Encoding]::new($false))
+          Write-Output "Packaged radicle-win64.zip ($hash)"
+
+      - name: ccache statistics
+        if: always()
+        shell: cmd
+        run: if defined CCACHE "%CCACHE%" --show-stats
+
+      - name: Upload Windows release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: radicle-win64
+          path: |
+            dist/radicle-win64.zip
+            dist/radicle-win64.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  build-linux:
+    name: Build radicle_c (Linux x64)
+    needs: resolve-ref
+    runs-on: ubuntu-24.04
+    environment: garden-tools-ci
+    timeout-minutes: 60
+    env:
+      CCACHE_DIR: /tmp/radicle-ccache-linux
+      CCACHE_MAXSIZE: 2G
+      CCACHE_NOHASHDIR: "1"
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+    steps:
+      - name: Check out resolved commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: G-A-R-D-E-N/GardenTools
+          ref: ${{ needs.resolve-ref.outputs.commit }}
+          token: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Linux build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake ninja-build ccache zlib1g-dev zip
+
+      - name: Restore and save ccache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: /tmp/radicle-ccache-linux
+          key: ccache-radicle-release-linux-${{ needs.resolve-ref.outputs.commit }}
+          restore-keys: ccache-radicle-release-linux-
+
+      - name: Configure and build radicle_c (Release)
+        run: |
+          cmake -S Radicle -B build/radicle-release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DRADICLE_SHARED=OFF \
+            -DRADICLE_BUILD_TESTS=OFF \
+            -DRADICLE_BUILD_TOOLS=OFF \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          cmake --build build/radicle-release --target radicle_c
+          test -f build/radicle-release/libradicle.so
+          test -f build/radicle-release/radicle-regex-worker
+          test -f build/radicle-release/libradicle-regex-runtime.so
+
+      - name: Package radicle-linux64.zip and checksum
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist
+          zip -j dist/radicle-linux64.zip \
+            build/radicle-release/libradicle.so \
+            build/radicle-release/radicle-regex-worker \
+            build/radicle-release/libradicle-regex-runtime.so
+          (cd dist && sha256sum radicle-linux64.zip > radicle-linux64.zip.sha256)
+          cat dist/radicle-linux64.zip.sha256
+
+      - name: ccache statistics
+        if: always()
+        run: ccache --show-stats
+
+      - name: Upload Linux release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: radicle-linux64
+          path: |
+            dist/radicle-linux64.zip
+            dist/radicle-linux64.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release
+    needs: [resolve-ref, build-windows, build-linux]
+    runs-on: ubuntu-24.04
+    environment: garden-tools-ci
+    timeout-minutes: 15
+    concurrency:
+      group: radicle-release-${{ needs.resolve-ref.outputs.tag }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+      TARGET_REPO: G-A-R-D-E-N/GardenTools
+      RELEASE_TAG: ${{ needs.resolve-ref.outputs.tag }}
+      RELEASE_COMMIT: ${{ needs.resolve-ref.outputs.commit }}
+      RELEASE_SHA10: ${{ needs.resolve-ref.outputs.sha10 }}
+      RELEASE_ABI: ${{ needs.resolve-ref.outputs.abi }}
+    steps:
+      - name: Download release assets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify archives and checksums
+        working-directory: release-assets
+        run: |
+          set -euo pipefail
+          ls -la
+          sha256sum -c radicle-win64.zip.sha256
+          sha256sum -c radicle-linux64.zip.sha256
+
+      - name: Create or update GitHub Release
+        working-directory: release-assets
+        run: |
+          set -euo pipefail
+          title="Radicle ${RELEASE_SHA10} (ABI ${RELEASE_ABI})"
+          notes="$(printf 'Prebuilt Radicle C ABI binaries (`radicle_c`) for commit `%s` (ABI `%s`).\n\nAssets:\n- `radicle-win64.zip` (`radicle.dll`) + `radicle-win64.zip.sha256`\n- `radicle-linux64.zip` (`libradicle.so`, `radicle-regex-worker`, `libradicle-regex-runtime.so`) + `radicle-linux64.zip.sha256`\n' "$RELEASE_COMMIT" "$RELEASE_ABI")"
+
+          if gh release view "$RELEASE_TAG" --repo "$TARGET_REPO" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; updating assets and metadata."
+            gh release upload "$RELEASE_TAG" \
+              radicle-win64.zip \
+              radicle-win64.zip.sha256 \
+              radicle-linux64.zip \
+              radicle-linux64.zip.sha256 \
+              --clobber \
+              --repo "$TARGET_REPO"
+            gh release edit "$RELEASE_TAG" \
+              --draft=false \
+              --latest=false \
+              --title "$title" \
+              --notes "$notes" \
+              --repo "$TARGET_REPO"
+          else
+            echo "Creating release $RELEASE_TAG at $RELEASE_COMMIT."
+            gh release create "$RELEASE_TAG" \
+              radicle-win64.zip \
+              radicle-win64.zip.sha256 \
+              radicle-linux64.zip \
+              radicle-linux64.zip.sha256 \
+              --target "$RELEASE_COMMIT" \
+              --latest=false \
+              --title "$title" \
+              --notes "$notes" \
+              --repo "$TARGET_REPO"
+          fi
