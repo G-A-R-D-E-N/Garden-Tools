@@ -1,0 +1,5 @@
+/target
+crates/fo4ide-desktop/gen/
+**/*.rs.bk
+frontend/node_modules/
+frontend/dist/

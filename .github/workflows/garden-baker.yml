@@ -1,0 +1,220 @@
+name: garden-baker
+
+# Builds and smoke-tests the standalone C++17 GardenBaker library (Linux .so and Windows MinGW-w64 DLL).
+# Lives in the public CI set because private-repo Actions are off and export-public-ci.py drops .github/workflows.
+on:
+  push:
+    branches: ["ci/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-linux:
+    name: Build & smoke-test libgarden_baker.so (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Configure
+        run: |
+          cmake -S GardenBaker -B build-baker \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DGARDEN_BAKER_BUILD_SMOKE=ON \
+            -DGARDEN_BAKER_DOUBLE_PRECISION=ON
+
+      - name: Build
+        run: cmake --build build-baker --parallel
+
+      - name: Verify exported C API symbols
+        run: |
+          nm -D --defined-only build-baker/libgarden_baker.so | tee build-baker/symbols.txt
+          for sym in \
+            garden_baker_abi_version \
+            garden_baker_free_string \
+            garden_baker_free_bytes \
+            garden_baker_pack_audio_batch \
+            garden_baker_pack_resources_batch \
+            garden_baker_pack_animations_v1 \
+            garden_baker_compile_animations_v1 \
+            garden_baker_dds_bake_batch_v1 \
+            garden_baker_nif_convert_batch_v1 \
+            garden_baker_openpbr_pack_v1 \
+            garden_baker_detect_hex_lattice_batch_v1 \
+            garden_baker_bake_mesh_scenes_batch_v1 \
+            garden_baker_bake_vertex_occlusion_batch_v1 \
+            garden_baker_nif_batch_capabilities_v1 \
+            garden_baker_terrain_lod_bake_v1 \
+            garden_baker_cell_compile_batch_v1 \
+            garden_baker_worldspace_bake_v1 \
+            garden_baker_hlod_bake_v1 \
+            garden_baker_hair_bake_v1 \
+            garden_baker_skin_tint_batch_v1 \
+            garden_baker_npc_rig_batch_v1 \
+            garden_baker_hair_scalp_cap_v1 \
+            garden_baker_hair_skin_project_v1 \
+            garden_baker_skin_scatter_v1 \
+            garden_baker_skin_weld_v1 \
+            garden_baker_cloth_bake_v1 \
+            garden_baker_inject_rig_tints_tscn_v1 \
+            garden_baker_pack_rig_gpak_v1 \
+            garden_baker_far_shadow_raster_v1 \
+            garden_baker_impostor_bake_v1 \
+            garden_baker_proxy_bake_v1 \
+            garden_baker_ambient_occlusion_v1 \
+            garden_baker_water_fft_cpu_v1 \
+            garden_baker_detail_mask_bake_v1 \
+            garden_baker_cubemap_sun_bake_v1 \
+            garden_baker_exterior_cell_refs_v1 \
+            garden_baker_worldspace_batch_v1 \
+            garden_baker_scenery_geometry_v1 \
+            garden_baker_navmesh_tscn_v1 \
+            garden_baker_exterior_static_tscn_v1 \
+            garden_baker_water_store_bake_v1; do
+            grep -q " T ${sym}$" build-baker/symbols.txt
+          done
+
+      - name: Run smoke tests
+        run: |
+          ./build-baker/garden_baker_smoke
+          ./build-baker/garden_baker_smoke_meshes
+          ./build-baker/garden_baker_smoke_meshes_gaps
+          ./build-baker/garden_baker_smoke_dds_tail
+          ./build-baker/garden_baker_smoke_openpbr_bc5
+          ./build-baker/garden_baker_smoke_world
+          ./build-baker/garden_baker_smoke_rigs_hair
+          ./build-baker/garden_baker_smoke_rigs_hair_gaps
+          ./build-baker/garden_baker_smoke_world_gaps
+          ./build-baker/garden_baker_smoke_water_store
+
+  build-windows-mingw:
+    name: Build & verify garden_baker.dll (MinGW-w64 x86_64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install MinGW-w64 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64 mingw-w64-tools
+          sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+          sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+          x86_64-w64-mingw32-gcc -v 2>&1 | grep '^Thread model:' | grep -q posix
+          x86_64-w64-mingw32-g++ -v 2>&1 | grep '^Thread model:' | grep -q posix
+
+      - name: Configure
+        run: |
+          cmake -S GardenBaker -B build-baker-win \
+            -DCMAKE_TOOLCHAIN_FILE="$PWD/GardenBaker/cmake/mingw-w64-x86_64.cmake" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DGARDEN_BAKER_BUILD_SMOKE=OFF \
+            -DGARDEN_BAKER_DOUBLE_PRECISION=ON
+
+      - name: Build
+        run: cmake --build build-baker-win --parallel
+
+      - name: Verify exported C API symbols and runtime DLL imports
+        run: |
+          set -euo pipefail
+          test -f build-baker-win/garden_baker.dll
+          x86_64-w64-mingw32-objdump -p build-baker-win/garden_baker.dll > build-baker-win/objdump.txt
+          grep -E 'DLL Name:' build-baker-win/objdump.txt | tee build-baker-win/dll_deps.txt
+          if grep -iE 'libgcc|libstdc\+\+|libwinpthread|libzstd' build-baker-win/dll_deps.txt; then
+            echo "::error::Unexpected MinGW/runtime DLL dependency in garden_baker.dll"
+            exit 1
+          fi
+          for sym in \
+            garden_baker_abi_version \
+            garden_baker_free_string \
+            garden_baker_free_bytes \
+            garden_baker_pack_audio_batch \
+            garden_baker_pack_resources_batch \
+            garden_baker_pack_animations_v1 \
+            garden_baker_compile_animations_v1 \
+            garden_baker_dds_bake_batch_v1 \
+            garden_baker_nif_convert_batch_v1 \
+            garden_baker_openpbr_pack_v1 \
+            garden_baker_detect_hex_lattice_batch_v1 \
+            garden_baker_bake_mesh_scenes_batch_v1 \
+            garden_baker_bake_vertex_occlusion_batch_v1 \
+            garden_baker_nif_batch_capabilities_v1 \
+            garden_baker_terrain_lod_bake_v1 \
+            garden_baker_cell_compile_batch_v1 \
+            garden_baker_worldspace_bake_v1 \
+            garden_baker_hlod_bake_v1 \
+            garden_baker_hair_bake_v1 \
+            garden_baker_skin_tint_batch_v1 \
+            garden_baker_npc_rig_batch_v1 \
+            garden_baker_hair_scalp_cap_v1 \
+            garden_baker_hair_skin_project_v1 \
+            garden_baker_skin_scatter_v1 \
+            garden_baker_skin_weld_v1 \
+            garden_baker_cloth_bake_v1 \
+            garden_baker_inject_rig_tints_tscn_v1 \
+            garden_baker_pack_rig_gpak_v1 \
+            garden_baker_far_shadow_raster_v1 \
+            garden_baker_impostor_bake_v1 \
+            garden_baker_proxy_bake_v1 \
+            garden_baker_ambient_occlusion_v1 \
+            garden_baker_water_fft_cpu_v1 \
+            garden_baker_detail_mask_bake_v1 \
+            garden_baker_cubemap_sun_bake_v1 \
+            garden_baker_exterior_cell_refs_v1 \
+            garden_baker_worldspace_batch_v1 \
+            garden_baker_scenery_geometry_v1 \
+            garden_baker_navmesh_tscn_v1 \
+            garden_baker_exterior_static_tscn_v1 \
+            garden_baker_water_store_bake_v1; do
+            grep -qE "^[[:space:]]+\[[[:space:]]*[0-9]+\][[:space:]]+(\+base\[[[:space:]]*[0-9]+\][[:space:]]+[0-9a-fA-F]+[[:space:]]+)?${sym}[[:space:]]*$" build-baker-win/objdump.txt || {
+              echo "::error::Missing exported symbol: ${sym}"
+              exit 1
+            }
+          done
+
+  report:
+    name: Report to the private PR
+    needs: [build-linux, build-windows-mingw]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    environment: garden-tools-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Job durations
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+        run: python3 -I -B .github/scripts/ci_timings.py
+      - name: Recent waits
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+        run: python3 -I -B .github/scripts/ci_critical_path.py --workflow garden-baker --limit 5
+
+      - name: Post the result as a commit status on the private commit
+        env:
+          GH_TOKEN: ${{ secrets.GT_PUBLIC_CI_TOKEN }}
+          NEEDS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          source=$(git log -1 --format=%B | sed -n 's/^Source-Commit: \([0-9a-f]\{40\}\)$/\1/p')
+          [ -n "$source" ] || { echo "::error::no Source-Commit trailer"; exit 1; }
+          failed=$(jq -r 'to_entries | map(select(.value.result != "success" and .value.result != "skipped") | .key) | join(", ")' <<<"$NEEDS")
+          if [ -n "$failed" ]; then state=failure; description="failed: $failed"; else state=success; description="passed"; fi
+          gh api "repos/G-A-R-D-E-N/GardenTools/statuses/$source" -f state="$state" \
+            -f context="public-ci/garden-baker" -f target_url="$RUN_URL" -f description="${description:0:140}" >/dev/null
+          echo "$state posted for garden-baker ($description)"

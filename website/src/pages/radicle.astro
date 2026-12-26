@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../site';
+const formats = [
+  ['Plugins', '.esm, .esp, .esl', 'Lossless container, FormKey identity, master remap, FormLink rewrite and a load-order and conflict graph. 105 record types have typed decoders and 42 more are read through a generic schema.'],
+  ['Load order files', 'plugins.txt, loadorder.txt, Fallout4.ccc', 'Parsing and assembly of the loaded list. Verified for the original, Next Gen and Anniversary builds.'],
+  ['String tables', '.STRINGS, .DLSTRINGS, .ILSTRINGS', 'Read, look up and write with the raw text preserved.'],
+  ['Archives', '.ba2', 'General and texture archives, versions 1, 7 and 8. Read, write and extract. BSA is not supported.'],
+  ['Meshes', '.nif', 'Reader and writers for geometry, skin, shaders and collision data.'],
+  ['Materials', '.bgsm, .bgem', 'Read and write, byte-identical across version gates.'],
+  ['Textures', '.dds', 'Header handling for archive extraction and texture archive writing.'],
+  ['Havok', '.hkx', 'Skeletons, clips and behaviour graphs. Repacking is only partly verified.'],
+  ['Scripts', '.psc, .pex', 'Compiler, decompiler, analysis and a Papyrus VM.'],
+  ['Flash menus', '.swf', 'ABC and AVM2 tooling.'],
+  ['Saves', '.fos, .f4se', 'Header and Papyrus section reading, a save cleaner, and co-save reading.'],
+  ['Navmesh', 'NAVM, NAVI', 'Stored read surface and indexed geometry edits. Cover, waypoints and Next Gen layouts are still open.'],
+];
+---
+<Base title="Radicle" description="Radicle is a C++ library for reading and writing Fallout 4 data, with a stable C interface, C# bindings and a command-line inspector.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Radicle</h1>
+      <p>A C++ library for Fallout 4 data. It reads and writes plugins, archives, meshes, materials, scripts and saves, and leaves untouched data as it found it.</p>
+      <div class="btn-row"><a class="btn" href={links.tools}>Source on GitHub</a><a class="btn btn--ghost" href="#api">The C interface</a></div>
+    </header>
+
+    <section class="section" aria-labelledby="what">
+      <div class="split">
+        <div class="block">
+          <h2 id="what" style="font-size: var(--step-2)">What it is</h2>
+          <p>Radicle is the one place Garden keeps Fallout 4 file code. FO4IDE links it as <code>radicle.dll</code>, and Garden Engine reads game data through it.</p>
+          <p>It identifies every record by a FormKey such as <code>00009A:MyMod.esp</code> instead of a load-order dependent number, and it rebuilds the on-disk FormID from the destination plugin's masters when it writes.</p>
+          <p>Layouts that Radicle cannot prove stay opaque and refuse edits, rather than being guessed.</p>
+        </div>
+        <div class="block">
+          <h2 style="font-size: var(--step-2)">Status</h2>
+          <p>Radicle is under active development. Its own documentation says how complete each area is has not been fully verified, and that being able to read a record does not mean it can be edited. Treat the table below as what exists, not as a guarantee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="formats">
+      <div class="section__head"><h2 id="formats">Formats</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Area</th><th scope="col">Files</th><th scope="col">What Radicle does</th></tr></thead>
+          <tbody>{formats.map(([a, f, d]) => (<tr><th scope="row">{a}</th><td>{f}</td><td>{d}</td></tr>))}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="api">
+      <div class="section__head">
+        <h2 id="api">The C interface and C# bindings</h2>
+        <p>Radicle exports a stable C interface so tools in any language can call it. Functions and types start with <code>radicle_</code>. The interface carries a version; a new export raises the minor number and a removed or changed one raises the major number. The current version is 7.664.</p>
+      </div>
+      <div class="split">
+        <div class="block">
+          <h3>C ABI</h3>
+          <p>Headers live in <code>Radicle/include/fo4/</code>, split by area: plugins, archives, meshes, Havok, Papyrus, saves and more. You own the handles you create, free returned buffers with the matching <code>radicle_free_*</code> call, and read the thread-local last error after a failure.</p>
+          <p>Callers can check <code>radicle_abi_major()</code> and <code>radicle_abi_minor()</code> at start-up.</p>
+        </div>
+        <div class="block">
+          <h3>C# bindings</h3>
+          <p><code>Radicle.Interop</code> wraps the interface for .NET with disposable handles. It checks the library version on first use and throws if the major version differs or the library is older than the bindings.</p>
+          <p>Garden Engine uses these bindings. FO4IDE does not, because it is C++ and links Radicle directly.</p>
+        </div>
+      </div>
+      <h3 style="margin-top: var(--s-8); margin-bottom: var(--s-3)">Inspect a plugin from the command line</h3>
+      <pre><code>fo4inspect header MyMod.esp
+fo4inspect masters MyMod.esp
+fo4inspect check Fallout4.esm MyMod.esp
+fo4inspect itm Fallout4.esm MyMod.esp
+fo4inspect udr MyMod.esp
+fo4inspect diff before.esp after.esp</code></pre>
+      <p style="margin-top: var(--s-3); color: var(--ink-2)">Output is JSON by default. <code>check</code> loads the listed plugins as a load order and reports problems in the last one.</p>
+    </section>
+
+    <section class="section" aria-labelledby="mcp">
+      <div class="split">
+        <div class="block">
+          <h2 id="mcp" style="font-size: var(--step-2)">How FO4IDE uses Radicle</h2>
+          <p>FO4IDE's plugin parsing, editing, FormID remapping, conflict analysis, NIF work and archive reading all go through Radicle. The release package puts <code>radicle.dll</code> beside the executable, and the editor will not start without it.</p>
+          <p>The same operations are available to AI clients through FO4IDE's <a href="/guides/mcp-automation/">MCP server</a>.</p>
+        </div>
+        <div class="block">
+          <h2 style="font-size: var(--step-2)">Build it</h2>
+          <p>Radicle needs a C++23 compiler, CMake 3.25 or newer and zlib. It is licensed under GPL-3.0, like FO4IDE.</p>
+          <pre><code>cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j
+ctest --test-dir build --output-on-failure</code></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

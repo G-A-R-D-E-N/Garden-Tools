@@ -1,0 +1,26 @@
+set(FO4_SOURCES_ASSET_FORMATS
+  src/archive/ba2.cpp
+  src/archive/ba2_pack.cpp
+  src/archive/ba2_paths.cpp
+  src/archive/ba2_ops.cpp
+  src/archive/ba2_write_ops.cpp
+  src/archive/ba2_mod_export.cpp
+  src/archive/asset_category.cpp
+  src/archive/ba2_extract_paths.cpp
+  src/archive/ba2_extract_ops.cpp
+  src/archive/ba2_texture.cpp
+  src/archive/ba2_reader.cpp
+  src/archive/assets.cpp
+  src/archive/texture_scan.cpp
+  src/texture/bc7_encode.cpp
+  src/texture/bcn.cpp
+  src/texture/bcn_encode.cpp
+  src/texture/dds.cpp
+  src/texture/dds_codec.cpp
+  src/texture/colour_cluster.cpp
+  src/texture/image_ops.cpp
+  src/texture/palette.cpp
+  src/texture/png_read.cpp
+  src/land/heightmap.cpp
+  src/land/height_image.cpp
+)

@@ -1,0 +1,13 @@
+export type { CellPlacementApi, CellSceneHost, CellTextureStats } from './viewport/CellViewport';
+export { textureStatsLog } from './viewport/cellTextureHost';
+export { fetchMissingGeometry, modelPartsOf } from './viewport/cellGeometry';
+export type { CellGeoMap } from './viewport/cellGeometry';
+export { streamCellGeometry } from './viewport/streamCellGeometry';
+export { createNeighbourSource } from './viewport/cellNeighbours';
+export type { CollisionGeo } from '../../util/collisionGeometry';
+export type { GeoProgress } from './status/geoProgress';
+export { logSeverity, raiseSeverity } from './status/cellLog';
+export type { LogSeverity } from './status/cellLog';
+export { cellLayerOf, MARKER_LAYER } from '../../util/cellLayer';
+export { parseCellGridCoordinate } from '../../util/cellGrid';
+export { clampSidebarWidth, loadSidebarWidth, saveSidebarWidth } from '../../util/cellSidebar';

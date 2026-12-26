@@ -1,0 +1,22 @@
+.rfp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.rfp-head { display: flex; align-items: center; gap: 14px; }
+.rfp-plugin { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.rfp-raw { color: var(--text-muted); font-family: var(--font-mono, monospace); }
+.rfp-ro { color: var(--status-changed); }
+.rfp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 16px;
+}
+.rfp-flag { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.rfp-flag-locked { color: var(--text-muted); cursor: default; }
+.rfp-error { color: var(--status-changed); }
+.rfp-note { color: var(--text-muted); }
+.rfp-empty { padding: 10px 14px; color: var(--text-muted); font-size: 12px; }

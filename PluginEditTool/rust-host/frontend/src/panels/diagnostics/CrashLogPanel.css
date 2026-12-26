@@ -1,0 +1,147 @@
+.crashlog-modal {
+  width: 900px;
+  max-width: 94vw;
+  height: 82vh;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.crashlog-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 6px;
+  align-items: center;
+}
+
+.crashlog-path,
+.crashlog-text {
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  background: transparent;
+  color: var(--text-color, #ddd);
+  font-size: 12.5px;
+}
+
+.crashlog-path {
+  flex: 1;
+}
+
+.crashlog-text {
+  margin: 0 14px 8px;
+  resize: vertical;
+  font-family: monospace;
+}
+
+.crashlog-body {
+  flex: 1;
+  overflow: auto;
+  padding: 0 14px 14px;
+}
+
+.crashlog-empty,
+.crashlog-hint {
+  color: var(--muted, #8a8f98);
+  font-size: 12.5px;
+  padding: 4px 0;
+}
+
+.crashlog-summary {
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
+}
+
+.crashlog-exception {
+  font-weight: 600;
+}
+
+.crashlog-head {
+  margin: 12px 0 4px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.crashlog-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  padding: 2px 0;
+  font-size: 12.5px;
+}
+
+.crashlog-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-color, #6aa9ff);
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 12.5px;
+  text-decoration: underline;
+}
+
+.crashlog-where {
+  color: var(--muted, #8a8f98);
+}
+
+.crashlog-tag {
+  padding: 0 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  font-size: 11.5px;
+}
+
+.crashlog-tag-bad {
+  border-color: #c0504d;
+  color: #e08a87;
+}
+
+.crashlog-finding {
+  padding: 4px 8px;
+  margin: 4px 0;
+  border-left: 3px solid var(--border-color, #2b2b2b);
+}
+
+.crashlog-sev-high { border-left-color: #c0504d; }
+.crashlog-sev-medium { border-left-color: #d9a441; }
+.crashlog-sev-low { border-left-color: #6aa9ff; }
+
+.crashlog-finding-title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.crashlog-file {
+  padding: 0 14px 6px;
+  font-size: 12.5px;
+  color: var(--muted, #8a8f98);
+}
+
+.crashlog-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.crashlog-actions .papyrus-run {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.crashlog-details > summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.crashlog-mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+}

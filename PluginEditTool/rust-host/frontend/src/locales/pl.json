@@ -1,0 +1,164 @@
+{
+  "common": {
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "settings": "Ustawienia",
+    "help": "Pomoc",
+    "language": "Język",
+    "useSystemLanguage": "Użyj języka systemu ({{lang}})",
+    "detectedFromSystem": "Wykryto z systemu"
+  },
+  "topbar": {
+    "home": "Start",
+    "tools": "Narzędzia",
+    "searchPlaceholder": "Szukaj narzędzi, rekordów, pól lub FormID…",
+    "openSettings": "Otwórz ustawienia",
+    "openHelp": "Pomoc",
+    "newWindow": "Nowe okno"
+  },
+  "toolhub": {
+    "kicker": "Studio modowania Fallout 4",
+    "subtitle": "Zintegrowane środowisko do komórek 3D, modeli NIF, Papyrusa, interfejsów SWF, archiwów i rozwiązywania konfliktów.",
+    "plugins": "wtyczek",
+    "records": "rekordów",
+    "standaloneGameData": "Podstawowe pliki gry",
+    "loadGameMods": "Wczytaj grę / Mody",
+    "browseRecords": "Przeglądaj rekordy",
+    "guidedTour": "Przewodnik",
+    "allTools": "Wszystkie",
+    "filterToolsPlaceholder": "Filtruj narzędzia...",
+    "joinProject": "Dołącz do projektu Garden Engine",
+    "inviteFailed": "Nie udało się otworzyć przeglądarki. Odwiedź {{url}}"
+  },
+  "loadGame": {
+    "dialogLabel": "Wczytaj Fallout 4 lub Mody",
+    "intro": "Wybierz lokalizację wtyczek Fallout 4. FO4IDE zapamięta wybór na kolejny raz.",
+    "mo2Heading": "Folder Mod Organizer 2 (MO2)",
+    "mo2Body": "Wybierz tę opcję, jeśli używasz MO2. Wskaż folder instancji MO2 (zawierający mods/ i profiles/).",
+    "pickMo2": "Wybierz folder MO2...",
+    "useDetectedMo2": "Użyj wykrytego MO2",
+    "vanillaHeading": "Fallout 4 Vanilla / Folder Data",
+    "vanillaBody": "Wybierz tę opcję dla czystej instalacji, Vortexa lub modów w Fallout 4/Data.",
+    "loadGameData": "Wczytaj dane gry",
+    "pickGameData": "Wybierz folder Gry / Data..."
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "sectionLanguage": "Język",
+    "languageLabel": "Język interfejsu",
+    "languageHint": "Wykrywany automatycznie z ustawień systemu przy pierwszym uruchomieniu. Zmiany działają natychmiast."
+  },
+  "tour": {
+    "ariaLabel": "Przewodnik FO4IDE",
+    "stepCount": "Krok {{current}} z {{total}}",
+    "closeTooltip": "Zamknij przewodnik",
+    "skipTour": "Pomiń przewodnik",
+    "steps": {
+      "welcome-setup": {
+        "title": "Witaj w FO4IDE: Pierwsza konfiguracja",
+        "body": "Zacznij od wczytania Fallout 4 lub listy modów. Kliknij Wczytaj grę / Mody, aby wybrać folder MO2 lub Data.",
+        "tip": "FO4IDE zapamięta wybrany folder.",
+        "action": "Wybierz folder Gry / Modów",
+        "shortLabel": "Gra i mody"
+      },
+      "quick-search": {
+        "title": "Szybkie wyszukiwanie (Ctrl + K)",
+        "body": "Szukaj wszystkiego z górnego paska: narzędzi, EditorID, FormID lub pól.",
+        "tip": "Naciśnij Ctrl + K w dowolnym momencie, aby przejść do wyszukiwarki.",
+        "shortLabel": "Nawigacja"
+      },
+      "tools-tabs": {
+        "title": "Menu Narzędzia i karty",
+        "body": "Otwieraj dowolne narzędzie z menu Narzędzia lub kart poniżej. Każda karta zachowuje niezapisane zmiany."
+      },
+      "records-page": {
+        "title": "Przeglądarka rekordów i konfliktów",
+        "body": "Przeglądaj wczytane wtyczki, analizuj konflikty, wykrywaj uszkodzone odwołania i bezpiecznie edytuj pola.",
+        "tip": "Folder MO2 lub Data możesz zmienić w każdej chwili."
+      },
+      "cell-page": {
+        "title": "Podgląd komórek 3D",
+        "body": "Oglądaj wnętrza i świat zewnętrzny w 3D, wybieraj umieszczone obiekty i edytuj świat wizualnie."
+      },
+      "nif-page": {
+        "title": "NIF 3D, animacje i narzędzia świata",
+        "body": "Sprawdzaj geometrię, tekstury, materiały, UV i kolizje Havok. Animacje HKX, LODGen i Previs znajdziesz w menu Narzędzia."
+      },
+      "papyrus-page": {
+        "title": "Papyrus, Blueprinty i edytory zadań",
+        "body": "Kompiluj i dekompiluj skrypty Papyrus, buduj logikę wizualną w Blueprint oraz twórz zadania i dialogi."
+      },
+      "archive-page": {
+        "title": "Archiwa, SWF i dźwięk",
+        "body": "Przeglądaj i wypakowuj archiwa BA2/BSA, edytuj menu Scaleform SWF oraz konwertuj pliki FUZ i xWMA."
+      },
+      "save-cleaner-page": {
+        "title": "Czyszczenie zapisów i diagnostyka",
+        "body": "Otwieraj zapisy .fos gry Fallout 4, aby przeglądać skrypty i usuwać osierocone dane."
+      },
+      "settings-finish": {
+        "title": "Ustawienia, aktualizacje i powtórzenie przewodnika",
+        "body": "Skonfiguruj ścieżki gry, asystenta AI i aktualizacje w Ustawieniach. Przewodnik uruchomisz ponownie z Pomocy (?) lub Startu.",
+        "action": "Otwórz ustawienia",
+        "shortLabel": "Gotowe"
+      },
+      "workspaces": {
+        "shortLabel": "Obszary",
+        "title": "Wszystko w jednym studiu",
+        "body": "FO4IDE łączy edycję rekordów, komórek 3D, navmesh, przeglądarki zasobów i skryptowanie w jednej natywnej aplikacji."
+      }
+    },
+    "setupStepsLabel": "Kroki konfiguracji",
+    "stepShort": "Krok {{current}}",
+    "loading": "Wczytywanie…",
+    "activeProfile": "Aktywny profil",
+    "connectedMo2": "Połączono z MO2 ({{profile}}) · wczytano {{count}} wtyczek",
+    "connectedVanilla": "Wczytano dane Fallout 4 · gotowych {{count}} wtyczek",
+    "dismiss": "Zamknij",
+    "dismissError": "Zamknij błąd",
+    "features": {
+      "searchTitle": "Natychmiastowe wyszukiwanie w kolejności ładowania",
+      "searchBody": "Naciśnij Ctrl + K w dowolnym momencie, aby wyszukać EditorID, FormID, wtyczki lub narzędzia.",
+      "tabsTitle": "Dokowane karty studia",
+      "tabsBody": "Otwieraj Rekordy, Komórki 3D, NIF lub Papyrus jako karty bez utraty pozycji i niezapisanej pracy.",
+      "safeEditTitle": "Bezpieczna edycja w pamięci",
+      "safeEditBody": "Zmiany pozostają w pamięci z automatycznymi kopiami do momentu zapisu, a oficjalne pliki master są chronione.",
+      "aiMcpTitle": "Gotowe na AI i OpenCode MCP",
+      "aiMcpBody": "Połącz OpenCode, Claude lub Codex przez wbudowany serwer MCP z panelu Czatu lub Ustawień."
+    },
+    "pillars": {
+      "recordsTitle": "Rekordy i konflikty",
+      "recordsBody": "Sprawdzaj nadpisania, rozwiązuj konflikty, wykrywaj uszkodzone FormLinki i twórz czyste łatki.",
+      "cellTitle": "Edytor komórek 3D i navmesh",
+      "cellBody": "Przeglądaj wnętrza i świat w 3D, edytuj obiekty, oświetlenie, teren i połączenia navmesh.",
+      "assetsTitle": "NIF, materiały, HKX i audio",
+      "assetsBody": "Podglądaj siatki, tekstury, animacje, menu SWF i archiwa BA2 z folderu Data.",
+      "scriptingTitle": "Papyrus, Blueprinty i zadania",
+      "scriptingBody": "Kompiluj lub dekompiluj skrypty Papyrus, łącz wizualne Blueprinty i twórz zadania, dialogi oraz sceny."
+    }
+  },
+  "welcome": {
+    "title": "Witaj w FO4IDE",
+    "by": "Od twórców projektu Garden Engine",
+    "whatTitle": "Czym jest FO4IDE",
+    "whatBody": "Warsztat moderski stworzony dla Fallout 4. Edycja, przeglądanie i debugowanie w jednym miejscu, bez przeskakiwania między kilkunastoma programami.",
+    "does1": "Przeglądaj, porównuj i edytuj rekordy wtyczek w całej kolejności ładowania oraz wykrywaj konflikty",
+    "does2": "Pisz, kompiluj i dekompiluj Papyrus, jako tekst lub graf węzłów",
+    "does3": "Oglądaj siatki i komórki oraz pracuj z archiwami BA2 i dźwiękiem z gry",
+    "does4": "Pozwól swojemu klientowi AI pracować z modami przez wbudowany serwer MCP",
+    "alpha": "FO4IDE jest w wersji alfa. Rób własne kopie zapasowe modów.",
+    "engineTitle": "Czym jest Garden Engine?",
+    "engineBody": "Nowy silnik dla Fallout 4, oparty na Godot. Jak OpenMW, tylko dla Fallout 4. Korzysta z twojej kopii gry i jest długoterminowym projektem, który wciąż powstaje.",
+    "nextTitle": "Co dalej",
+    "next1": "Pełniejsza obsługa rekordów i więcej metod pracy w stylu xEdit w FO4IDE",
+    "next2": "Behavior Graph Studio, wizualne narzędzie do analizowania, a z czasem także edytowania grafów zachowań",
+    "next3": "Więcej Garden Engine, z myślą o uruchomieniu na nim Fallout 4",
+    "nextNote": "To plany bez terminów.",
+    "join": "Dołącz do naszego Discorda, aby śledzić postępy, zadawać pytania lub się zaangażować.",
+    "start": "Zaczynamy",
+    "about": "O FO4IDE",
+    "close": "Zamknij"
+  }
+}

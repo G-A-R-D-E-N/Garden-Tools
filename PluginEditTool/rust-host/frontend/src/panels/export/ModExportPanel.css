@@ -1,0 +1,351 @@
+.mod-export-overlay {
+  padding: 16px;
+}
+
+.mod-export-modal {
+  width: min(1240px, calc(100vw - 32px)) !important;
+  height: min(820px, calc(100vh - 32px)) !important;
+  max-width: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.mod-export-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mod-export-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mod-export-subtitle {
+  font-size: 12px;
+  color: var(--muted, #9aa0aa);
+}
+
+.mod-export-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mod-export-changes {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border-color, #2b2b2b);
+}
+
+.mod-export-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
+  font-size: 12px;
+}
+
+.mod-export-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mod-export-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mod-export-empty {
+  padding: 24px 16px;
+  color: var(--muted, #8e96a0);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mod-export-group {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mod-export-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted, #adb4be);
+}
+
+.mod-export-count {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+}
+
+.mod-export-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mod-export-row.excluded {
+  opacity: 0.5;
+}
+
+.mod-export-row-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mod-export-row-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mod-export-row-label {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: #e6e8eb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mod-export-row-sub {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted, #8e96a0);
+  min-width: 0;
+}
+
+.mod-export-rel {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: #88b8d8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mod-export-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mod-export-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  flex: 0 0 auto;
+}
+
+.mod-export-badge.warn {
+  background: rgba(215, 165, 92, 0.18);
+  color: #e6bd7a;
+}
+
+.mod-export-badge.info {
+  background: rgba(100, 160, 235, 0.18);
+  color: #9dc6ff;
+}
+
+.mod-export-badge.ok {
+  background: rgba(85, 190, 130, 0.16);
+  color: #8ee0b1;
+}
+
+.mod-export-remove {
+  background: transparent;
+  border: none;
+  color: var(--muted, #7f858e);
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 4px;
+}
+
+.mod-export-remove:hover {
+  color: #f48771;
+  background: rgba(244, 135, 113, 0.12);
+}
+
+.mod-export-config {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  overflow-y: auto;
+}
+
+.mod-export-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted, #adb4be);
+}
+
+.mod-export-field input {
+  padding: 7px 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.28);
+  color: #e6e8eb;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+}
+
+.mod-export-path-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mod-export-path-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mod-export-format-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mod-export-format-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cfd5dd;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mod-export-format-card span {
+  font-size: 11px;
+  color: var(--muted, #8e96a0);
+  line-height: 1.35;
+}
+
+.mod-export-format-card.active {
+  border-color: var(--accent-color, #4ec9b0);
+  background: rgba(0, 168, 168, 0.14);
+  color: #fff;
+}
+
+.mod-export-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mod-export-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cfd5dd;
+  cursor: pointer;
+}
+
+.mod-export-run {
+  margin-top: 4px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.mod-export-status {
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mod-export-status.error {
+  flex-direction: row;
+  align-items: flex-start;
+  background: rgba(244, 71, 71, 0.12);
+  border: 1px solid rgba(244, 71, 71, 0.35);
+  color: #f4a4a4;
+}
+
+.mod-export-status.ok {
+  background: rgba(78, 201, 176, 0.1);
+  border: 1px solid rgba(78, 201, 176, 0.35);
+  color: #d6f5ee;
+}
+
+.mod-export-status-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mod-export-status-head strong {
+  flex: 1 1 auto;
+}
+
+.mod-export-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #b7d8d0;
+}
+
+.mod-export-written {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: #9ec0b8;
+}
+
+.mod-export-written li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}

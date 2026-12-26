@@ -1,0 +1,11 @@
+/.github/workflows/ @NomadsReach
+/.github/public-ci/ @NomadsReach
+/.github/PULL_REQUEST_TEMPLATE.md @NomadsReach
+/.github/CODEOWNERS @NomadsReach
+/tools/ci/pr_hygiene.py @NomadsReach
+/tools/ci/test_pr_hygiene.py @NomadsReach
+.editorconfig @NomadsReach
+Directory.Build.props @NomadsReach
+.clang-tidy @NomadsReach
+.clang-format @NomadsReach
+BannedSymbols.txt @NomadsReach

@@ -1,0 +1,30 @@
+[package]
+name = "fo4ide-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Tauri v2 native desktop shell (WebView2 on Windows, WebKitGTK on Linux) for FO4IDE"
+
+[lib]
+name = "fo4ide_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+fo4ide-host.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tokio.workspace = true
+tracing = { workspace = true }
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

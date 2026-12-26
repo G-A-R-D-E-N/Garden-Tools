@@ -1,0 +1,20 @@
+#pragma once
+
+#include "fo4/archive/ba2.hpp"
+#include "fo4/environment/environment.hpp"
+#include "fo4/nif/nif.hpp"
+#include "fo4/previs/detect.hpp"
+#include "fo4/previs/csg.hpp"
+#include "fo4/previs/uvd.hpp"
+#include "esm_cell_world_fixture.hpp"
+#include "real_data.hpp"
+#include "real_data_build.hpp"
+#include <chrono>
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <memory>
+#include <set>
+#include <sstream>
+#include <unordered_map>

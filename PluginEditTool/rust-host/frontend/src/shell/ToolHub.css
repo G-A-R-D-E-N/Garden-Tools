@@ -1,0 +1,328 @@
+.toolhub {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg-canvas);
+  padding: 28px 32px 44px;
+}
+
+.toolhub-inner {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.toolhub-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-panel);
+}
+
+.toolhub-hero-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.toolhub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 6px;
+}
+
+.toolhub-hero h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.toolhub-subtitle {
+  margin: 6px 0 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  max-width: 620px;
+}
+
+.toolhub-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolhub-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toolhub-metric strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.toolhub-metric.on {
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--accent-color);
+  background: var(--accent-glow);
+}
+
+.toolhub-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolhub-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: var(--danger, #f87171);
+  font-size: 12.5px;
+}
+
+.toolhub-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolhub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toolhub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.toolhub-pill:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toolhub-pill.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--cat-accent, var(--accent-color));
+}
+
+.toolhub-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat-accent, var(--accent-color));
+}
+
+.toolhub-filter-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  width: min(260px, 100%);
+  padding: 0 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.toolhub-filter-input:focus-within {
+  border-color: var(--accent-color);
+}
+
+.toolhub-filter-icon {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.toolhub-filter-input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.toolhub-filter-input input:focus {
+  outline: none;
+}
+
+.toolhub-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.toolhub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toolhub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.toolhub-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolhub-section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cat-accent, var(--accent-color));
+}
+
+.toolhub-section-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.toolhub-section-head p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.toolhub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.toolhub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 15px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.toolhub-card:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--cat-accent, var(--accent-color));
+  transform: translateY(-1px);
+}
+
+.toolhub-card.open {
+  border-color: color-mix(in srgb, var(--cat-accent, var(--accent-color)) 55%, var(--border-color));
+}
+
+.toolhub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toolhub-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--cat-accent, var(--accent-color)) 14%, var(--bg-tertiary));
+  color: var(--cat-accent, var(--accent-color));
+}
+
+.toolhub-open-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background: var(--accent-glow);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+}
+
+.toolhub-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toolhub-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.toolhub-card-desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.toolhub-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
