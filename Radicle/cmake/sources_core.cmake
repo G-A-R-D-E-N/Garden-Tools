@@ -1,0 +1,31 @@
+set(FO4_SOURCES_CORE
+  src/core/exe_settings.cpp
+  src/core/ini.cpp
+  src/core/plugin_key.cpp
+  src/text/encoding.cpp
+  src/text/bounded_regex.cpp
+  src/save/npc_change_form.cpp
+  src/save/papyrus_section.cpp
+  src/save/save_cleaner.cpp
+  src/save/save_file.cpp
+  src/actor_state/actor_state.cpp
+  src/binary/cursor.cpp
+  src/io/atomic_write.cpp
+  src/io/atomic_write_directory.cpp
+  src/io/atomic_write_directory_posix.cpp
+  src/io/atomic_write_directory_windows.cpp
+  src/io/binary_file.cpp
+  src/io/file_io.cpp
+  src/io/file_lock.cpp
+  src/io/file_read_within.cpp
+  src/io/held_directory.cpp
+  src/localization/strings.cpp
+  src/seq/seq.cpp
+  src/policy/official.cpp
+  src/fomod/xml.cpp
+  src/fomod/reader.cpp
+  src/fomod/writer.cpp
+  src/fomod/json.cpp
+  src/fomod/files.cpp
+  src/fomod/validator.cpp
+)

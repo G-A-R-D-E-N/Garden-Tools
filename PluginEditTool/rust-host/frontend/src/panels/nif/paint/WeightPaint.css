@@ -1,0 +1,89 @@
+.paint-root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.paint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.paint-body {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-height: 0;
+}
+
+.paint-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 230px;
+  flex-shrink: 0;
+  overflow: auto;
+}
+
+.paint-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.paint-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.paint-tools .active {
+  outline: 1px solid #00a8a8;
+}
+
+.paint-row,
+.paint-check,
+.paint-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.paint-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+}
+
+.paint-locks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 140px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.paint-note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.paint-ok {
+  color: #9be59b;
+  font-size: 12px;
+}
+
+.paint-error {
+  color: #ff8a8a;
+  font-size: 12px;
+}

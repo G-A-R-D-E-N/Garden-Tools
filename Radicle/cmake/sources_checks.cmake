@@ -1,0 +1,22 @@
+set(FO4_SOURCES_CHECKS
+  src/checks/conflict_kind.cpp
+  src/checks/mod_group_store.cpp
+  src/checks/struct_edit.cpp
+  src/checks/check_graph_and_ids.cpp
+  src/checks/check_errors.cpp
+  src/checks/check_errors_scope.cpp
+  src/checks/check_errors_quest.cpp
+  src/checks/check_errors_race.cpp
+  src/checks/check_errors_face_npc.cpp
+  src/checks/check_dialogue.cpp
+  src/checks/check_quest.cpp
+  src/checks/reachability.cpp
+  src/checks/source_validate.cpp
+  src/checks/plugin_validation.cpp
+  src/checks/plugin_validation_contract.cpp
+  src/checks/runtime_hazards.cpp
+  src/checks/runtime_hazards_layout.cpp
+  src/checks/runtime_hazards_records.cpp
+  src/diagnostics/crash_log.cpp
+  src/diagnostics/crash_log_resolve.cpp
+)

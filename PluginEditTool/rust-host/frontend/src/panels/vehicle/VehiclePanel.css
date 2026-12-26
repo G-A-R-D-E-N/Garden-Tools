@@ -1,0 +1,14 @@
+.vehicle-sidebar { overflow-y: auto; }
+.vehicle-sidebar h4 { margin: 8px 0 4px; }
+.vehicle-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+.vehicle-path { font-size: 12px; opacity: 0.8; word-break: break-all; }
+.vehicle-parts, .vehicle-points, .vehicle-fitted { list-style: none; margin: 4px 0; padding: 0; }
+.vehicle-parts li { display: flex; gap: 4px; align-items: center; }
+.vehicle-parts li.active { outline: 1px solid #00a8a8; }
+.vehicle-part { flex: 1; display: flex; gap: 6px; align-items: center; text-align: left; }
+.vehicle-part small { opacity: 0.7; }
+.vehicle-swatch { width: 10px; height: 10px; flex: none; }
+.vehicle-part-settings { border-left: 2px solid #00a8a8; padding-left: 8px; }
+.vehicle-fitted { font-size: 12px; opacity: 0.8; }
+.vehicle-error { color: #ff8a8a; }
+.vehicle-log { white-space: pre-wrap; max-height: 140px; overflow-y: auto; font-size: 12px; }

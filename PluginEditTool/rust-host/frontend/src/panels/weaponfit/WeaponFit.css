@@ -1,0 +1,153 @@
+.weapon-output {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.weapon-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: auto;
+  background: #121418;
+}
+
+.weapon-sheet img {
+  display: block;
+  width: 100%;
+  min-width: 960px;
+}
+
+.weapon-sheet-close {
+  position: sticky;
+  top: 6px;
+  left: 6px;
+}
+
+.weapon-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.weapon-viewport-mount {
+  position: absolute;
+  inset: 0;
+}
+
+.weapon-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    linear-gradient(#ff5a5a, #ff5a5a) center / 1px 100% no-repeat,
+    linear-gradient(#ff5a5a, #ff5a5a) center / 100% 1px no-repeat;
+}
+
+.weapon-playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color, #2b2b2b);
+  font-size: 12px;
+}
+
+.weapon-time {
+  flex: 1;
+  min-width: 140px;
+}
+
+.weapon-clock {
+  font-family: ui-monospace, monospace;
+  color: var(--muted, #8a8f98);
+}
+
+.weapon-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 0;
+}
+
+.weapon-group > legend {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted, #8a8f98);
+}
+
+.weapon-number {
+  display: grid;
+  grid-template-columns: 68px 1fr 84px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.weapon-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.weapon-table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+
+.weapon-table th,
+.weapon-table td {
+  text-align: left;
+  padding: 2px 4px;
+  vertical-align: middle;
+}
+
+.weapon-notes {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+}
+
+.weapon-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent-color, #4ec9b0);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.weapon-busy {
+  font-size: 12px;
+  color: var(--muted, #8a8f98);
+}
+
+.weapon-error {
+  font-size: 12px;
+  color: #ff7b7b;
+  white-space: pre-wrap;
+}
+
+.weapon-warning {
+  color: #e0b050;
+}
+
+.weapon-log {
+  margin: 0;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

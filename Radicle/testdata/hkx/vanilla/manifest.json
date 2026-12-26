@@ -1,0 +1,121 @@
+{
+  "notes": "Hashes and sizes of the vanilla Fallout 4 files the HKX tests extract from the user's own archives. No game bytes are stored here.",
+  "files": [
+    {
+      "path": "Meshes/Actors/Character/Behaviors/WeaponBehavior.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 1134752,
+      "sha256": "d283e6eaf612e555e23c959f7226ae9447ca93e1989e7e81aef297e31d2b3d16",
+      "fidelity": "byte",
+      "note": "Largest character behaviour (hkbBehaviorGraph root); heavy state machine - the biggest layout stress in the corpus."
+    },
+    {
+      "path": "Meshes/Actors/Character/Behaviors/RaiderRootBehavior.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 145440,
+      "sha256": "0f0a5a5bddddea06a761c9d1a9199e50feb4fbdd0aea916f1f28ae02da6d412f",
+      "fidelity": "byte",
+      "note": "The player-character root behaviour."
+    },
+    {
+      "path": "Meshes/Actors/Character/Behaviors/Locomotion_8wayBlend.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 36992,
+      "sha256": "f762e6ed9728b05a2c80f23400e30b98e6faa20d5e8e487c93ff7ac1d5f4c639",
+      "fidelity": "byte",
+      "note": "8-way blend locomotion behaviour (hkbBlenderGenerator trees)."
+    },
+    {
+      "path": "Meshes/Actors/Character/Behaviors/SingleAnimFurniture.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 8624,
+      "sha256": "cee537d56b3b05822af08beb8c14b28ac16e586717cb52bb87444ced600ce8d4",
+      "fidelity": "byte",
+      "note": "Small single-animation furniture behaviour."
+    },
+    {
+      "path": "Meshes/Actors/Character/Behaviors/SyncedAnimBehavior.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 144544,
+      "sha256": "974de018792b2dcf82c9a02a1880efd16f17a4d95997cebe78de767995310e5f",
+      "fidelity": "byte",
+      "note": "Synced animation behaviour."
+    },
+    {
+      "path": "Meshes/Actors/RadRoach/Characters/RadRoachCharacter.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 5696,
+      "sha256": "a60109bedb89c144f3a0ec396e2d322aad0dd5955be4e3986f43e39573c4a131",
+      "fidelity": "byte",
+      "note": "Small creature (radroach) behaviour."
+    },
+    {
+      "path": "Meshes/Actors/RadRoach/Animations/TurnLeft90.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 7120,
+      "sha256": "cc95b7e9883018b0d0a1c642503a8c84ec9a92e33ad637dfbc9dd347d8965143",
+      "fidelity": "byte",
+      "note": "Creature turn animation (hkaSplineCompressedAnimation container)."
+    },
+    {
+      "path": "Meshes/Actors/Character/Animations/Paired/PairedKill2HMBashKneeAndHead_AttackerLead.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 55232,
+      "sha256": "9c0ad10944521d5e22ceef9e06137e7a9ffb254481187c297fc5b5c02553d0d6",
+      "fidelity": "byte",
+      "note": "Lossless-compressed paired kill animation (hkaLosslessCompressedAnimation) - the only lossless-class file in the corpus (the 1,085 vanilla lossless files are mostly paired kill and sync-idle animations)."
+    },
+    {
+      "path": "Meshes/Actors/DLC03/RadChicken/Behaviors/CritterRootBehavior.hkx",
+      "archive": "DLCCoast - Main.ba2",
+      "bytes": 3392,
+      "sha256": "f1310189c26dce42f9d7d1a7fb2a7edd76fd6eb31f2e7d0086af0d5fbf11e8db",
+      "fidelity": "byte",
+      "note": "DLC03 critter root behaviour; the byte-identical copy is shared by DLC03 critters (RadRabbit ships the same file)."
+    },
+    {
+      "path": "Meshes/Actors/Character/CharacterAssets/skeleton.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 43296,
+      "sha256": "c6f795a7615cfa6d9d1e3a70b886306d96d5bbfb9c5eda778e84f1424edd7ea5",
+      "fidelity": "structural",
+      "note": "Character skeleton (hkaSkeleton in an hkaAnimationContainer). The measured no-op save legally re-lays layout: FixupOrder strips 0xFF filler from fixup tables, so bytes differ (first difference at 0xA350, same length) while the object graph is preserved."
+    },
+    {
+      "path": "Meshes/Actors/Character/CharacterAssets/Hair/Female/FemaleHair04.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 27600,
+      "sha256": "b80da080b5d427443fdd9d34fdc7d71b157c6320be4802b1d77886a9510c26d3",
+      "fidelity": "refused",
+      "note": "Cloth hair FK file. The measured save path refused it before touching any bytes: it carries hcl* classes that build did not define."
+    },
+    {
+      "path": "Meshes/Actors/Turret/Animations/Mounted/Idle_WeapReady.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 2192,
+      "sha256": "98e20932d474a8689c864c59970c91811427395e91e73a61891e17bc74241aa6",
+      "note": "Turret idle clip."
+    },
+    {
+      "path": "Meshes/Actors/Turret/CharacterAssets/TurretMountedSkeleton.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 10496,
+      "sha256": "8d17907a554ebcdfc04b9e276c2f3d2b7191460fb7a644366c10ba32d6f437e7",
+      "note": "Turret mounted skeleton."
+    },
+    {
+      "path": "Meshes/Actors/Turret/CharacterAssets/TurretStandingSkeleton.hkx",
+      "archive": "Fallout4 - Animations.ba2",
+      "bytes": 16832,
+      "sha256": "cdb2a592e6928464561b46ae2fc57dfceb9c77b586ffea89a6177cdf7de46c5f",
+      "note": "Turret standing skeleton."
+    },
+    {
+      "path": "Meshes/Actors/Turret/CharacterAssets/TurretMounted.nif",
+      "archive": "Fallout4 - Meshes.ba2",
+      "bytes": 92749,
+      "sha256": "24ab470bb31232ee924b0e41c876db019ca1e497afef9255b3ca014fbb8dbe1b",
+      "note": "Turret mounted mesh."
+    }
+  ]
+}

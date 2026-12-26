@@ -1,0 +1,164 @@
+{
+  "common": {
+    "close": "Schließen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "language": "Sprache",
+    "useSystemLanguage": "Systemsprache verwenden ({{lang}})",
+    "detectedFromSystem": "Automatisch von deinem Computer erkannt"
+  },
+  "topbar": {
+    "home": "Start",
+    "tools": "Werkzeuge",
+    "searchPlaceholder": "Werkzeuge, Einträge, Felder oder FormIDs suchen…",
+    "openSettings": "Einstellungen öffnen",
+    "openHelp": "Hilfe",
+    "newWindow": "Neues Fenster"
+  },
+  "toolhub": {
+    "kicker": "Fallout 4 Modding Studio",
+    "subtitle": "Einheitliche Arbeitsumgebung für 3D-Zellen, Meshes, Papyrus, SWF-Oberflächen, Archive und Konfliktlösung.",
+    "plugins": "Plugins",
+    "records": "Einträge",
+    "standaloneGameData": "Standard-Spieldaten",
+    "loadGameMods": "Spiel / Mods laden",
+    "browseRecords": "Einträge durchsuchen",
+    "guidedTour": "Geführte Tour",
+    "allTools": "Alle Werkzeuge",
+    "filterToolsPlaceholder": "Werkzeuge filtern...",
+    "joinProject": "Beim Garden-Engine-Projekt mitmachen",
+    "inviteFailed": "Der Browser konnte nicht geöffnet werden. Rufe {{url}} auf"
+  },
+  "loadGame": {
+    "dialogLabel": "Fallout 4 oder Mods laden",
+    "intro": "Wähle aus, wo deine Fallout 4-Plugins liegen. FO4IDE merkt sich deine Auswahl für das nächste Mal.",
+    "mo2Heading": "Mod Organizer 2 (MO2)-Ordner",
+    "mo2Body": "Nutze dies, wenn du mit MO2 moddest. Wähle deinen MO2-Instanzordner (mit mods/ und profiles/), um deine aktive Modliste zu laden.",
+    "pickMo2": "MO2-Ordner wählen...",
+    "useDetectedMo2": "Erkanntes MO2 verwenden",
+    "vanillaHeading": "Vanilla Fallout 4 / Data-Ordner",
+    "vanillaBody": "Nutze dies für eine Vanilla-Installation, Vortex oder Mods direkt im Ordner Fallout 4/Data.",
+    "loadGameData": "Spieldaten laden",
+    "pickGameData": "Spiel- / Data-Ordner wählen..."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "sectionLanguage": "Sprache",
+    "languageLabel": "Oberflächensprache",
+    "languageHint": "Wird beim ersten Start automatisch aus deinen Systemeinstellungen erkannt. Änderungen wirken sofort."
+  },
+  "tour": {
+    "ariaLabel": "FO4IDE-Einführung",
+    "stepCount": "Schritt {{current}} von {{total}}",
+    "closeTooltip": "Einführung schließen",
+    "skipTour": "Tour überspringen",
+    "steps": {
+      "welcome-setup": {
+        "title": "Willkommen bei FO4IDE: Ersteinrichtung",
+        "body": "Lade zuerst dein Fallout 4-Spiel oder deine Modliste. Klicke auf „Spiel / Mods laden“, um deinen Mod Organizer 2-Ordner oder deinen Vanilla-Data-Ordner auszuwählen.",
+        "tip": "FO4IDE merkt sich deine Ordnerauswahl für das nächste Mal.",
+        "action": "Spiel- / Mods-Ordner wählen",
+        "shortLabel": "Spiel & Mods"
+      },
+      "quick-search": {
+        "title": "Schnellsuche (Strg + K)",
+        "body": "Durchsuche alles über die obere Leiste. Gib einen Werkzeugnamen, eine EditorID, FormID oder ein Feld ein, um direkt dorthin zu springen.",
+        "tip": "Drücke jederzeit Strg + K, um die Suchleiste zu fokussieren.",
+        "shortLabel": "Navigation"
+      },
+      "tools-tabs": {
+        "title": "Werkzeugmenü & angedockte Tabs",
+        "body": "Öffne jeden FO4IDE-Arbeitsbereich über das Menü „Werkzeuge“ oder die Karten unten. Jedes Werkzeug öffnet sich als Tab oben und behält ungespeicherte Änderungen."
+      },
+      "records-page": {
+        "title": "Einträge & Konflikt-Browser",
+        "body": "Durchsuche alle geladenen Plugins, prüfe überschriebene Einträge im Konfliktmodus, suche nach Absturzrisiken und bearbeite Felder sicher im Speicher.",
+        "tip": "Du kannst deinen MO2- oder Data-Ordner jederzeit über „Spiel / Mods laden“ wechseln."
+      },
+      "cell-page": {
+        "title": "3D-Zellenbetrachter",
+        "body": "Betrachte Innen- und Außenzellen in 3D, klicke auf platzierte Referenzen, prüfe Licht und Terrain und bearbeite Welten visuell."
+      },
+      "nif-page": {
+        "title": "NIF 3D, Animationen & Welt-Werkzeuge",
+        "body": "Prüfe Mesh-Geometrie, Texturen, Materialien, UVs und Havok-Kollisionen. Animation HKX, LODGen und Previs findest du im Werkzeugmenü."
+      },
+      "papyrus-page": {
+        "title": "Papyrus, Blueprints & Quest-Editoren",
+        "body": "Kompiliere oder dekompiliere Papyrus-Skripte. Nutze Blueprint für visuelles Skripting und Editoren für Quests, Dialoge und Szenen."
+      },
+      "archive-page": {
+        "title": "Archive, SWF-Oberflächen & Audio",
+        "body": "Durchsuche und entpacke BA2/BSA-Archive, bearbeite Scaleform-SWF-Menüs und konvertiere FUZ- und xWMA-Audio."
+      },
+      "save-cleaner-page": {
+        "title": "Save Cleaner & Diagnose",
+        "body": "Öffne Fallout 4-.fos-Spielstände, um Skriptinstanzen zu prüfen und verwaiste Daten sicher zu bereinigen."
+      },
+      "settings-finish": {
+        "title": "Einstellungen, Updates & Tour wiederholen",
+        "body": "Konfiguriere Spielpfade, KI-Assistenten und Updates in den Einstellungen. Du kannst die Tour jederzeit über Hilfe (?) oder Start neu starten.",
+        "action": "Einstellungen öffnen",
+        "shortLabel": "Fertig"
+      },
+      "workspaces": {
+        "shortLabel": "Arbeitsbereiche",
+        "title": "Alles in einem Studio vereint",
+        "body": "FO4IDE vereint Datensatzbearbeitung, 3D-Welt- & Navmesh-Editor, Asset-Viewer und Skripting in einer nativen App."
+      }
+    },
+    "setupStepsLabel": "Einrichtungsschritte",
+    "stepShort": "Schritt {{current}}",
+    "loading": "Wird geladen…",
+    "activeProfile": "Aktives Profil",
+    "connectedMo2": "Mit MO2 verbunden ({{profile}}) · {{count}} Plugins geladen",
+    "connectedVanilla": "Fallout-4-Daten geladen · {{count}} Plugins bereit",
+    "dismiss": "Schließen",
+    "dismissError": "Fehlermeldung schließen",
+    "features": {
+      "searchTitle": "Sofortsuche in der gesamten Ladereihenfolge",
+      "searchBody": "Drücke jederzeit Strg + K, um nach EditorIDs, FormIDs, Plugins oder Werkzeugen zu suchen.",
+      "tabsTitle": "Angedockte Studio-Tabs",
+      "tabsBody": "Öffne Datensätze, 3D-Zellen, NIF oder Papyrus als Tabs – beim Wechseln bleiben Position und ungespeicherte Änderungen erhalten.",
+      "safeEditTitle": "Sicheres Bearbeiten im Arbeitsspeicher",
+      "safeEditBody": "Änderungen bleiben mit automatischen Backups im Speicher, bis du speicherst; offizielle Master-Dateien bleiben geschützt.",
+      "aiMcpTitle": "Bereit für KI & OpenCode MCP",
+      "aiMcpBody": "Verbinde OpenCode, Claude oder Codex über den integrierten MCP-Server von FO4IDE im Chat-Bereich oder in den Einstellungen."
+    },
+    "pillars": {
+      "recordsTitle": "Datensätze & Konflikte",
+      "recordsBody": "Prüfe Überschreibungen, löse Konflikte, finde fehlerhafte FormLinks und erstelle saubere Patches.",
+      "cellTitle": "3D-Zellen- & Navmesh-Editor",
+      "cellBody": "Erkunde Innen- und Außenzellen in 3D und bearbeite Platzierungen, Beleuchtung, Terrain und Navmesh-Übergänge.",
+      "assetsTitle": "NIF, Materialien, HKX & Audio",
+      "assetsBody": "Zeige Meshes, Texturen, Animationen, SWF-Menüs und BA2-Archive direkt aus deinem Data-Ordner an.",
+      "scriptingTitle": "Papyrus, Blueprints & Quests",
+      "scriptingBody": "Kompiliere oder dekompiliere Papyrus-Skripte, erstelle visuelle Blueprints und bearbeite Quests, Dialoge und Szenen."
+    }
+  },
+  "welcome": {
+    "title": "Willkommen bei FO4IDE",
+    "by": "Präsentiert vom Garden-Engine-Projekt",
+    "whatTitle": "Was FO4IDE ist",
+    "whatBody": "Eine Modding-Werkbank für Fallout 4. Bearbeiten, Untersuchen und Debuggen an einem Ort, statt mit einem Dutzend einzelner Programme zu jonglieren.",
+    "does1": "Plugin-Datensätze über die gesamte Ladereihenfolge durchsuchen, vergleichen und bearbeiten sowie Konflikte finden",
+    "does2": "Papyrus schreiben, kompilieren und dekompilieren, als Text oder als Knotengraph",
+    "does3": "Meshes und Zellen ansehen und mit BA2-Archiven und Spielaudio arbeiten",
+    "does4": "Den eigenen KI-Client über den eingebauten MCP-Server an den Mods arbeiten lassen",
+    "alpha": "FO4IDE ist im Alpha-Stadium. Sichere deine Mods selbst.",
+    "engineTitle": "Was ist Garden Engine?",
+    "engineBody": "Eine neue Engine für Fallout 4, auf Basis von Godot. Wie OpenMW, nur für Fallout 4. Sie nutzt deine eigene Kopie des Spiels und ist ein langfristiges Projekt, das noch in Entwicklung ist.",
+    "nextTitle": "Was noch kommt",
+    "next1": "Vollständigere Datensatzunterstützung und mehr Arbeitsabläufe im xEdit-Stil in FO4IDE",
+    "next2": "Behavior Graph Studio, ein visuelles Werkzeug, um Verhaltensgraphen zu untersuchen und später auch zu bearbeiten",
+    "next3": "Mehr Garden Engine, auf dem Weg dahin, Fallout 4 darauf laufen zu lassen",
+    "nextNote": "Das sind Pläne ohne Termine.",
+    "join": "Komm auf unseren Discord, um den Fortschritt zu verfolgen, Fragen zu stellen oder mitzumachen.",
+    "start": "Loslegen",
+    "about": "Über FO4IDE",
+    "close": "Schließen"
+  }
+}

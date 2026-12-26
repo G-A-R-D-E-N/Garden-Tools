@@ -1,0 +1,17 @@
+.archive-modal.image-tools-modal { width: min(1100px, 94vw); height: 88vh; max-height: 88vh; }
+.image-tools-tab { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.image-tools-tab .archive-toolbar label { font-size: 12.5px; }
+.image-tools-number { width: 72px; }
+.image-tools-list { width: 180px; }
+.image-tools-check { display: inline-flex; align-items: center; gap: 4px; }
+.image-tools-banner-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.image-tools-failure { color: #f44747; overflow-wrap: anywhere; }
+.image-tools-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--border-color, #2b2b2b); vertical-align: middle; }
+.image-tools-previews { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.image-tools-figure { margin: 0; width: min(384px, 100%); font-size: 12px; color: var(--muted, #8a8f98); }
+.image-tools-figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.image-tools-paint { cursor: crosshair; user-select: none; }
+.image-tools-variants { margin: 12px 0; }
+.image-tools-section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.image-tools-variant { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12.5px; }
+.image-tools-tint { display: inline-flex; align-items: center; gap: 4px; }

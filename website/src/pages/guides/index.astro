@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Docs from '../../layouts/Docs.astro';
+const all = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const sections = ['Start here', 'Plugins', 'Assets', 'Automation'] as const;
+const ready = all.filter((g) => g.data.status === 'ready').length;
+---
+<Docs title="Guides" description="Step-by-step guides for FO4IDE and Radicle, written from the source code." current="index">
+  <div class="prose">
+    <h1>Guides</h1>
+    <p class="lead">How to do real work in FO4IDE, from first launch to MCP automation. {ready} guides are written; the rest are planned and marked.</p>
+    <p>FO4IDE is in alpha and changes quickly. Each guide names the label you click or the command you run, so a mismatch with your build is easy to spot.</p>
+  </div>
+  <div class="guide-index" style="margin-top: var(--s-12)">
+    {sections.map((s) => (
+      <section>
+        <h2 style="font-size: var(--step-2); margin-bottom: var(--s-4)">{s}</h2>
+        <ul class="guide-list">
+          {all.filter((g) => g.data.section === s).map((g) => (
+            <li>
+              <span><a href={`/guides/${g.id}/`}>{g.data.title}</a> {g.data.status === 'planned' && <span class="tag tag--warn">Planned</span>}</span>
+              <p>{g.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Docs>

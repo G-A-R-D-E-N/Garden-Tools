@@ -1,0 +1,164 @@
+{
+  "common": {
+    "close": "閉じる",
+    "back": "戻る",
+    "next": "次へ",
+    "finish": "完了",
+    "settings": "設定",
+    "help": "ヘルプ",
+    "language": "言語",
+    "useSystemLanguage": "システム言語を使用 ({{lang}})",
+    "detectedFromSystem": "お使いのPCの設定から自動検出"
+  },
+  "topbar": {
+    "home": "ホーム",
+    "tools": "ツール",
+    "searchPlaceholder": "ツール、レコード、フィールド、FormIDを検索…",
+    "openSettings": "設定を開く",
+    "openHelp": "ヘルプ",
+    "newWindow": "新しいウィンドウ"
+  },
+  "toolhub": {
+    "kicker": "Fallout 4 モッディングスタジオ",
+    "subtitle": "3Dセル、メッシュ、Papyrus、SWF UI、アーカイブ、競合パッチを統合したワークベンチ。",
+    "plugins": "プラグイン",
+    "records": "レコード",
+    "standaloneGameData": "スタンドアロンゲームデータ",
+    "loadGameMods": "ゲーム / Modを読み込む",
+    "browseRecords": "レコードを見る",
+    "guidedTour": "ガイドツアー",
+    "allTools": "すべて",
+    "filterToolsPlaceholder": "ツールを絞り込む...",
+    "joinProject": "Garden Engine プロジェクトに参加",
+    "inviteFailed": "ブラウザーを開けませんでした。{{url}} にアクセスしてください"
+  },
+  "loadGame": {
+    "dialogLabel": "Fallout 4 または Mod を読み込む",
+    "intro": "Fallout 4 プラグインの場所を選択してください。FO4IDEは次回の起動時にも設定を記憶します。",
+    "mo2Heading": "Mod Organizer 2 (MO2) フォルダ",
+    "mo2Body": "MO2を使用している場合はこちら。mods/ と profiles/ を含むMO2インスタンスフォルダを選択してください。",
+    "pickMo2": "MO2フォルダを選択...",
+    "useDetectedMo2": "検出されたMO2を使用",
+    "vanillaHeading": "バニラ Fallout 4 / Data フォルダ",
+    "vanillaBody": "バニラ環境、Vortex、または Fallout 4/Data 内のModを読み込む場合はこちら。",
+    "loadGameData": "ゲームデータを読み込む",
+    "pickGameData": "ゲーム / Data フォルダを選択..."
+  },
+  "settings": {
+    "title": "設定",
+    "sectionLanguage": "言語",
+    "languageLabel": "表示言語",
+    "languageHint": "初回起動時にOSの言語設定から自動検出されます。変更は即座に反映されます。"
+  },
+  "tour": {
+    "ariaLabel": "FO4IDE ガイドツアー",
+    "stepCount": "ステップ {{current}} / {{total}}",
+    "closeTooltip": "ツアーを閉じる",
+    "skipTour": "スキップ",
+    "steps": {
+      "welcome-setup": {
+        "title": "FO4IDEへようこそ：初回セットアップ",
+        "body": "最初に Fallout 4 やModリストを読み込みましょう。「ゲーム / Modを読み込む」からMO2またはDataフォルダを選択できます。",
+        "tip": "選択したフォルダは次回以降も記憶されます。",
+        "action": "ゲーム / Modフォルダを選択",
+        "shortLabel": "ゲーム & Mod"
+      },
+      "quick-search": {
+        "title": "クイック検索 (Ctrl + K)",
+        "body": "上部バーからツール名、EditorID、FormID、フィールドをすぐに検索できます。",
+        "tip": "いつでも Ctrl + K で検索バーに移動できます。",
+        "shortLabel": "ナビゲーション"
+      },
+      "tools-tabs": {
+        "title": "ツールメニューとタブ",
+        "body": "ツールメニューまたは下のカードから各ワークスペースを開けます。タブを切り替えても作業内容は保持されます。"
+      },
+      "records-page": {
+        "title": "レコード＆競合ブラウザ",
+        "body": "読み込んだプラグインの確認、競合チェック、破損リンクのスキャン、安全なフィールド編集が行えます。",
+        "tip": "MO2やDataフォルダはいつでも切り替えられます。"
+      },
+      "cell-page": {
+        "title": "3Dセルビューア",
+        "body": "屋内・屋外セルを3Dで表示し、配置オブジェクトの確認やワールド編集を視覚的に行えます。"
+      },
+      "nif-page": {
+        "title": "NIF 3D・アニメーション・ワールドツール",
+        "body": "メッシュ形状、テクスチャ、マテリアル、UV、Havokコリジョンを確認できます。HKXアニメーション、LODGen、Previsはツールメニューにあります。"
+      },
+      "papyrus-page": {
+        "title": "Papyrus・Blueprint・クエストエディタ",
+        "body": "Papyrusのコンパイル・逆コンパイル、Blueprintでのノード作成、クエストや会話の編集ができます。"
+      },
+      "archive-page": {
+        "title": "アーカイブ・SWF・オーディオ",
+        "body": "BA2/BSAの閲覧・展開、Scaleform SWFの編集、FUZ/xWMA音声の変換に対応しています。"
+      },
+      "save-cleaner-page": {
+        "title": "セーブクリーナー＆診断",
+        "body": "Fallout 4 の .fos セーブデータを開いてスクリプト確認や孤立データのクリーンアップが行えます。"
+      },
+      "settings-finish": {
+        "title": "設定・アップデート・ツアー再表示",
+        "body": "ゲームパスやAIアシスタント、アップデートは設定から変更できます。ツアーはヘルプ(?)やホームからいつでも再開できます。",
+        "action": "設定を開く",
+        "shortLabel": "準備完了"
+      },
+      "workspaces": {
+        "shortLabel": "ワークスペース",
+        "title": "すべてを1つのスタジオに統合",
+        "body": "FO4IDE はレコード編集、3Dワールド/ナビメッシュ編集、アセットビューアー、スクリプト作成を1つのネイティブアプリに統合しています。"
+      }
+    },
+    "setupStepsLabel": "セットアップ手順",
+    "stepShort": "ステップ {{current}}",
+    "loading": "読み込み中…",
+    "activeProfile": "現在のプロファイル",
+    "connectedMo2": "MO2 に接続済み ({{profile}}) · {{count}} 個のプラグインを読み込み済み",
+    "connectedVanilla": "Fallout 4 データを読み込み済み · {{count}} 個のプラグインが準備完了",
+    "dismiss": "閉じる",
+    "dismissError": "エラーを閉じる",
+    "features": {
+      "searchTitle": "ロードオーダー全体を即時検索",
+      "searchBody": "いつでも Ctrl + K を押して EditorID、FormID、プラグイン、ツールを検索できます。",
+      "tabsTitle": "ドッキング型スタジオタブ",
+      "tabsBody": "レコード、3Dセル、NIF、Papyrus をタブで開き、切り替えても作業位置と未保存の編集を保持します。",
+      "safeEditTitle": "安全なメモリ内編集",
+      "safeEditBody": "保存するまで編集は自動バックアップ付きでメモリ内に保持され、公式マスターは保護されます。",
+      "aiMcpTitle": "AI & OpenCode MCP 対応",
+      "aiMcpBody": "チャットパネルまたは設定から内蔵 MCP サーバー経由で OpenCode、Claude、Codex を接続できます。"
+    },
+    "pillars": {
+      "recordsTitle": "レコードと競合",
+      "recordsBody": "上書きの確認、競合の解決、破損した FormLink の検出、パッチ作成をクリーンに行えます。",
+      "cellTitle": "3Dセル & ナビメッシュ編集",
+      "cellBody": "屋内・屋外セルを3Dで探索し、配置・ライティング・地形・ナビメッシュを編集できます。",
+      "assetsTitle": "NIF・マテリアル・HKX・オーディオ",
+      "assetsBody": "Data フォルダのメッシュ、テクスチャ、アニメーション、SWF メニュー、BA2 アーカイブをプレビューできます。",
+      "scriptingTitle": "Papyrus・ブループリント・クエスト",
+      "scriptingBody": "Papyrus スクリプトのコンパイル/逆コンパイル、ビジュアルブループリント、クエスト・会話・シーンを作成できます。"
+    }
+  },
+  "welcome": {
+    "title": "FO4IDEへようこそ",
+    "by": "Garden Engineプロジェクトがお届けします",
+    "whatTitle": "FO4IDEとは",
+    "whatBody": "Fallout 4のためのMod制作ワークベンチです。編集、調査、デバッグを1か所にまとめ、多数の別々のツールを使い分ける手間をなくします。",
+    "does1": "ロードオーダー全体のプラグインレコードを閲覧・比較・編集し、競合を見つける",
+    "does2": "Papyrusをテキストまたはノードグラフで記述し、コンパイル・逆コンパイルする",
+    "does3": "メッシュやセルを表示し、BA2アーカイブやゲーム音声を扱う",
+    "does4": "内蔵のMCPサーバーを通じて、お使いのAIクライアントにModを操作させる",
+    "alpha": "FO4IDEはアルファ版です。Modのバックアップはご自身で保管してください。",
+    "engineTitle": "Garden Engineとは？",
+    "engineBody": "Godotをベースにした、Fallout 4のための新しいエンジンです。Fallout 4版のOpenMWとお考えください。お持ちのゲームのファイルを使用する長期プロジェクトで、現在も開発中です。",
+    "nextTitle": "今後の予定",
+    "next1": "FO4IDEのレコード対応の拡充と、xEdit風の作業機能の追加",
+    "next2": "ビヘイビアグラフを調査し、将来は編集もできるビジュアルツール「Behavior Graph Studio」",
+    "next3": "Fallout 4の動作を目指すGarden Engineのさらなる開発",
+    "nextNote": "これらは予定であり、時期は未定です。",
+    "join": "進捗の確認、質問、参加はぜひ私たちのDiscordへ。",
+    "start": "はじめる",
+    "about": "FO4IDEについて",
+    "close": "閉じる"
+  }
+}
