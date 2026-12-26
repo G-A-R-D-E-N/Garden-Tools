@@ -1,0 +1,11 @@
+== {title} ==
+'''{title}''' is a Fallout 4 Creation by {author}, released on {published}.
+
+{summary}
+
+* Price: {price}
+* Platforms: {platforms}
+* Categories: {categories}
+* Version: {version}
+
+[{url} Creation page]

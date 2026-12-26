@@ -1,0 +1,19 @@
+.navmesh-panel {
+  position: absolute; top: 8px; left: 8px; z-index: 6; width: 340px; max-height: calc(100% - 16px); overflow: auto;
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px;
+}
+.navmesh-head { display: flex; align-items: center; gap: 8px; }
+.navmesh-counts { flex: 1; opacity: 0.75; }
+.navmesh-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.navmesh-row select { flex: 1; min-width: 0; }
+.navmesh-on { outline: 1px solid #ffd400; }
+.navmesh-note, .navmesh-message { opacity: 0.85; line-height: 1.4; }
+.navmesh-gen { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; border: 1px solid rgba(255, 255, 255, 0.15); }
+.navmesh-gen label { display: flex; flex-direction: column; gap: 2px; }
+.navmesh-gen input { width: 100%; }
+.navmesh-gen button { grid-column: 1 / -1; }
+.navmesh-problems { margin: 0; padding: 0; list-style: none; max-height: 160px; overflow: auto; }
+.navmesh-critical { color: #ff7070; }
+.navmesh-warning { color: #ffd400; }
+.navmesh-keys { opacity: 0.65; }
+.cell-studio-stage { position: relative; }

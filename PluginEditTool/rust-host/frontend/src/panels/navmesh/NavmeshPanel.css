@@ -1,0 +1,119 @@
+.navmesh-modal {
+  width: 1100px;
+  max-width: 96vw;
+  height: 84vh;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navmesh-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color, #2b2b2b);
+  align-items: center;
+}
+
+.navmesh-input,
+.navmesh-select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  background: transparent;
+  color: var(--text-color, #ddd);
+  font-size: 12.5px;
+}
+
+.navmesh-select { flex: 0 1 280px; }
+
+.navmesh-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.navmesh-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navmesh-svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.navmesh-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted, #8a8f98);
+  font-size: 13px;
+}
+
+.navmesh-tri {
+  fill: rgba(107, 191, 89, 0.28);
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.navmesh-tri:hover { fill: rgba(107, 191, 89, 0.5); }
+.navmesh-tri-flags { fill: rgba(229, 192, 123, 0.35); }
+.navmesh-tri-door { fill: rgba(86, 156, 214, 0.55); }
+.navmesh-tri-island { fill: rgba(198, 120, 221, 0.6); }
+.navmesh-tri-problem { fill: rgba(224, 108, 117, 0.6); }
+.navmesh-tri-selected { stroke: #fff; stroke-width: 2.5; }
+
+.navmesh-edge { stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.navmesh-edge-open { stroke: #e5a14a; }
+.navmesh-edge-link { stroke: #4fc1ff; }
+
+.navmesh-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.navmesh-chip { padding: 1px 8px; border-radius: 10px; font-size: 11px; color: #111; }
+.navmesh-chip-door { background: #569cd6; }
+.navmesh-chip-flags { background: #e5c07b; }
+.navmesh-chip-island { background: #c678dd; }
+.navmesh-chip-problem { background: #e06c75; }
+.navmesh-chip-open { background: #e5a14a; }
+.navmesh-chip-link { background: #4fc1ff; }
+
+.navmesh-side {
+  width: 340px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  font-size: 12.5px;
+}
+
+.navmesh-heading { font-weight: 600; margin-bottom: 4px; }
+.navmesh-hint { color: var(--muted, #8a8f98); margin: 4px 0; }
+.navmesh-edge-row { word-break: break-all; }
+.navmesh-audit-row { display: flex; gap: 6px; }
+.navmesh-findings { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto; }
+.navmesh-finding {
+  text-align: left;
+  padding: 3px 6px;
+  border: 1px solid var(--border-color, #2b2b2b);
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.navmesh-finding:hover { background: rgba(255, 255, 255, 0.06); }

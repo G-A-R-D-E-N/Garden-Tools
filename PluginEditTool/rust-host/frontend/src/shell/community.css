@@ -1,0 +1,133 @@
+.community {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.community-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.community-link:hover {
+  background: var(--bg-tertiary);
+}
+
+.community-link:focus-visible,
+.community-about:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.community-logo {
+  display: flex;
+  padding: 10px 13px;
+  background: #000;
+  border-radius: var(--radius);
+  animation: garden-halo 3.2s ease-in-out infinite;
+}
+
+.garden-mark {
+  position: relative;
+  display: block;
+}
+
+.garden-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.55));
+}
+
+/* The inset matches the 16px padding of the outline mask around the 372x400 icon. */
+.garden-trace {
+  position: absolute;
+  top: -4%;
+  left: -4.3%;
+  width: 108.6%;
+  height: 108%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url('../assets/garden-engine-outline.png') center / 100% 100% no-repeat;
+  mask: url('../assets/garden-engine-outline.png') center / 100% 100% no-repeat;
+}
+
+.garden-trace::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(
+    transparent 0deg 60deg, rgba(52, 211, 153, 0.25) 100deg, #34d399 150deg, #f0fff8 176deg, transparent 180deg,
+    transparent 240deg, rgba(56, 189, 248, 0.25) 280deg, #38bdf8 330deg, #f0fbff 356deg, transparent 360deg
+  );
+  animation: garden-orbit 3.2s linear infinite;
+}
+
+.community-link:hover .garden-trace::before {
+  animation-duration: 1.4s;
+}
+
+@keyframes garden-orbit {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes garden-halo {
+  0%, 100% { box-shadow: 0 0 6px rgba(52, 211, 153, 0.15); }
+  50% { box-shadow: 0 0 18px rgba(52, 211, 153, 0.45); }
+}
+
+.community-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.community-join svg {
+  color: #5865f2;
+}
+
+.community-about {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.community-about:hover {
+  color: var(--accent-color);
+}
+
+.community-error {
+  max-width: 240px;
+  margin: 0;
+  color: var(--danger, #f87171);
+  font-size: 11.5px;
+  text-align: center;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-logo,
+  .garden-trace::before {
+    animation: none;
+  }
+
+  .garden-trace {
+    display: none;
+  }
+}

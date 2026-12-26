@@ -1,0 +1,168 @@
+{
+  "dialogueReplyFlags": [
+    { "bit": 2, "label": "Random", "short": "Random", "help": "dialogue-flag-random" },
+    { "bit": 8, "label": "Only the player can start the child replies", "short": "Player starts", "help": "dialogue-flag-player-only" },
+    { "bit": 32, "label": "Random end", "short": "Random end", "help": "dialogue-flag-random-end" },
+    { "bit": 256, "label": "Child replies don't reuse this reply's reset time", "short": "Keeps reset", "help": "dialogue-flag-reset" },
+    { "bit": 512, "label": "Every child reply is random", "short": "All random", "help": "dialogue-flag-force-random" },
+    { "bit": 2048, "label": "Don't finish all replies before repeating", "short": "Repeats", "help": "dialogue-flag-repeat" }
+  ],
+  "questStageFlags": [
+    { "bit": 2, "label": "Run when the stage starts" },
+    { "bit": 4, "label": "Run when the stage stops" },
+    { "bit": 8, "label": "Keep instance data from here on" }
+  ],
+  "questLogEntryFlags": [
+    { "bit": 1, "label": "Completes the quest" },
+    { "bit": 2, "label": "Fails the quest" }
+  ],
+  "questObjectiveFlags": [
+    { "bit": 1, "label": "Shown together with the previous objective (OR)" },
+    { "bit": 2, "label": "Do not count in the player statistics" }
+  ],
+  "sceneActionFlags": [
+    { "bit": 7, "label": "Player Positive Use Dialogue Subtype / Hold Into Next Scene" },
+    { "bit": 8, "label": "Player Negative Use Dialogue Subtype" },
+    { "bit": 9, "label": "Player Neutral Use Dialogue Subtype" },
+    { "bit": 10, "label": "Use Dialogue Subtype" },
+    { "bit": 11, "label": "Player Question Use Dialogue Subtype" },
+    { "bit": 12, "label": "Keep/Clear Target on Action End" },
+    { "bit": 14, "label": "Run on End of Phase" },
+    { "bit": 15, "label": "Face Target" },
+    { "bit": 16, "label": "Looping" },
+    { "bit": 17, "label": "Headtrack Player" },
+    { "bit": 19, "label": "Ignore For Completion" },
+    { "bit": 21, "label": "Camera Speaker Target" },
+    { "bit": 22, "label": "Complete Face Target" },
+    { "bit": 27, "label": "NPC Positive Use Dialogue Subtype" },
+    { "bit": 28, "label": "NPC Negative Use Dialogue Subtype" },
+    { "bit": 29, "label": "NPC Neutral Use Dialogue Subtype" },
+    { "bit": 30, "label": "NPC Question Use Dialogue Subtype" }
+  ],
+  "scenePhaseFlags": [
+    { "bit": 0, "label": "Start - WalkAway Phase" },
+    { "bit": 1, "label": "Don't Run End Scripts on Scene Jump" },
+    { "bit": 2, "label": "Start - Inherit In Templated Scenes" }
+  ],
+  "sceneActorFlags": [
+    { "bit": 0, "label": "No Player Activation" },
+    { "bit": 1, "label": "Optional" },
+    { "bit": 2, "label": "Run Only Scene Packages" },
+    { "bit": 3, "label": "No Command State" }
+  ],
+  "sceneActorBehaviorFlags": [
+    { "bit": 0, "label": "Death Pause" },
+    { "bit": 1, "label": "Death End" },
+    { "bit": 2, "label": "Combat Pause" },
+    { "bit": 3, "label": "Combat End" },
+    { "bit": 4, "label": "Dialogue Pause" },
+    { "bit": 5, "label": "Dialogue End" },
+    { "bit": 6, "label": "OBS_COM Pause" },
+    { "bit": 7, "label": "OBS_COM End" }
+  ],
+  "sceneFlags": [
+    { "bit": 0, "label": "Begin on Quest Start" },
+    { "bit": 1, "label": "Stop on Quest End" },
+    { "bit": 2, "label": "Show All Text" },
+    { "bit": 3, "label": "Repeat Conditions While True" },
+    { "bit": 4, "label": "Interruptible" },
+    { "bit": 5, "label": "Has Player Dialogue" },
+    { "bit": 6, "label": "Prevent Player Exit Dialogue" },
+    { "bit": 9, "label": "Pause Actors Current Scenes" },
+    { "bit": 11, "label": "Disable Dialogue Camera" },
+    { "bit": 12, "label": "No Follower Idle Chatter" }
+  ],
+  "worldspaceFlags": [
+    { "bit": 1, "label": "Small world" },
+    { "bit": 2, "label": "Can't fast travel" },
+    { "bit": 8, "label": "No LOD water" },
+    { "bit": 16, "label": "No landscape" },
+    { "bit": 32, "label": "No sky" },
+    { "bit": 64, "label": "Fixed dimensions" },
+    { "bit": 128, "label": "No grass" }
+  ],
+  "worldspaceParentFlags": [
+    { "bit": 1, "label": "Use land data" },
+    { "bit": 2, "label": "Use LOD data" },
+    { "bit": 4, "label": "Use map data" },
+    { "bit": 8, "label": "Use water data" },
+    { "bit": 16, "label": "Use climate data" },
+    { "bit": 64, "label": "Use sky cell" }
+  ],
+  "regionSoundFlags": [
+    { "bit": 1, "label": "Pleasant" },
+    { "bit": 2, "label": "Cloudy" },
+    { "bit": 4, "label": "Rainy" },
+    { "bit": 8, "label": "Snowy" }
+  ],
+  "regionObjectFlags": [
+    { "bit": 1, "label": "Conform to slope" },
+    { "bit": 2, "label": "Paint vertices" },
+    { "bit": 4, "label": "Size variance +/-" },
+    { "bit": 8, "label": "X +/-" },
+    { "bit": 16, "label": "Y +/-" },
+    { "bit": 32, "label": "Z +/-" },
+    { "bit": 64, "label": "Tree" },
+    { "bit": 128, "label": "Huge rock" }
+  ],
+  "cellFlags": [
+    { "bit": 1, "label": "Interior", "locked": true },
+    { "bit": 2, "label": "Has water" },
+    { "bit": 4, "label": "Can't travel from here" },
+    { "bit": 8, "label": "No LOD water" },
+    { "bit": 32, "label": "Public area" },
+    { "bit": 64, "label": "Hand changed" },
+    { "bit": 128, "label": "Show sky" },
+    { "bit": 256, "label": "Use sky lighting" },
+    { "bit": 1024, "label": "Hidden from interior cell list" },
+    { "bit": 2048, "label": "Sunlight shadows" },
+    { "bit": 4096, "label": "Distant LOD only" },
+    { "bit": 8192, "label": "Player followers can't travel here" }
+  ],
+  "cellRecordFlags": [
+    { "bit": 128, "label": "No previs" },
+    { "bit": 1024, "label": "Persistent", "locked": true },
+    { "bit": 131072, "label": "Off limits" },
+    { "bit": 524288, "label": "Can't wait" }
+  ],
+  "cellLightingInheritFlags": [
+    { "bit": 1, "label": "Inherit ambient color" },
+    { "bit": 2, "label": "Inherit directional color" },
+    { "bit": 4, "label": "Inherit fog color" },
+    { "bit": 8, "label": "Inherit fog near" },
+    { "bit": 16, "label": "Inherit fog far" },
+    { "bit": 32, "label": "Inherit directional rotation" },
+    { "bit": 64, "label": "Inherit directional fade" },
+    { "bit": 128, "label": "Inherit clip distance" },
+    { "bit": 256, "label": "Inherit fog power" },
+    { "bit": 512, "label": "Inherit fog max" },
+    { "bit": 1024, "label": "Inherit light fade distances" }
+  ],
+  "sceneActionTypes": [
+    { "type": 0, "label": "Dialogue" },
+    { "type": 1, "label": "Package" },
+    { "type": 2, "label": "Timer" },
+    { "type": 3, "label": "Player Dialogue" },
+    { "type": 4, "label": "Start Scene" },
+    { "type": 5, "label": "NPC Response Dialogue" },
+    { "type": 6, "label": "Radio" }
+  ],
+  "regionEntryTypes": [
+    { "type": 3, "label": "Weather" },
+    { "type": 7, "label": "Sound" },
+    { "type": 4, "label": "Map" },
+    { "type": 2, "label": "Objects" },
+    { "type": 6, "label": "Grass" },
+    { "type": 5, "label": "Land" }
+  ],
+  "questAliasKinds": [
+    "reference",
+    "location",
+    "collection"
+  ],
+  "explosionFlags": [
+    { "bit": 4, "label": "Knock down always" },
+    { "bit": 8, "label": "Knock down by formula" },
+    { "bit": 16, "label": "Ignore line of sight" }
+  ]
+}

@@ -1,0 +1,9 @@
+set(FO4_SOURCES_F4SE
+  src/f4se/binding_json.cpp
+  src/f4se/binding_validator.cpp
+  src/f4se/cpp_emitter.cpp
+  src/f4se/cpp_scanner.cpp
+  src/f4se/native_oracle.cpp
+  src/f4se/registration_extractor.cpp
+  src/f4se/type_map.cpp
+)

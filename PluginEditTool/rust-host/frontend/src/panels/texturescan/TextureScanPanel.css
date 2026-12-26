@@ -1,0 +1,4 @@
+.texture-scan-threshold { width: 64px; }
+.texture-scan-archive { opacity: 0.7; font-size: 0.85em; }
+.texture-scan-error td:first-child { color: var(--danger-color, #e5534b); }
+.texture-scan-warning td:first-child { color: var(--warning-color, #d29922); }
